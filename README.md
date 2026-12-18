@@ -1,5 +1,7 @@
 # Antigravity Desktop App 日本語化パッチ（非侵入型 CDP 方式）
 
+**日本語** | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [한국어](README.ko.md)
+
 Google Antigravity デスクトップアプリ（Electron 版）の UI を、**アプリ本体ファイルを一切書き換えずに**日本語化するための軽量パッチです。
 
 ## 特徴

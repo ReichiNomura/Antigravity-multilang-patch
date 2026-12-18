@@ -4,7 +4,7 @@
  * Requirements: Node.js 22+ (built-in fetch & WebSocket, zero npm dependencies)
  *
  * Usage:
- *   node daemon.mjs [--port 9222] [--collect] [--once]
+ *   node daemon.mjs [--port 9222] [--lang ja|zh-CN|zh-TW|ko] [--collect] [--once]
  */
 
 import fs from 'node:fs';
@@ -14,11 +14,26 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const INJECT_PATH = path.join(__dirname, 'inject.js');
 const DICT_DIR = path.join(__dirname, 'dict');
-const DICT_PATH = path.join(DICT_DIR, 'ja.json');
-const SWARM_DICT_PATH = path.join(DICT_DIR, 'swarm-ja.json');
-const CATALOG_PATH = path.join(DICT_DIR, 'catalog-ja.json');
-const CATALOG_PATTERNS_PATH = path.join(DICT_DIR, 'catalog-patterns.json');
-const OVERRIDES_PATH = path.join(DICT_DIR, 'i18n-overrides.json');
+const CONFIG_PATH = path.join(__dirname, 'config.json');
+
+const SUPPORTED_LANGS = {
+  ja: {
+    label: '日本語',
+    catalogCandidates: ['ja'],
+  },
+  'zh-CN': {
+    label: '简体中文',
+    catalogCandidates: ['zh-CN', 'zh-cn', 'zh-Hans', 'zh'],
+  },
+  'zh-TW': {
+    label: '繁體中文',
+    catalogCandidates: ['zh-TW', 'zh-tw', 'zh-Hant'],
+  },
+  ko: {
+    label: '한국어',
+    catalogCandidates: ['ko', 'ko-KR', 'ko-kr'],
+  },
+};
 
 const args = process.argv.slice(2);
 function getArgValue(flag, fallback) {
@@ -27,7 +42,23 @@ function getArgValue(flag, fallback) {
   return fallback;
 }
 
+function readConfigLang() {
+  try {
+    if (!fs.existsSync(CONFIG_PATH)) return null;
+    const raw = fs.readFileSync(CONFIG_PATH, 'utf8').replace(/^\uFEFF/, '');
+    const cfg = JSON.parse(raw);
+    if (cfg && typeof cfg.lang === 'string' && SUPPORTED_LANGS[cfg.lang]) {
+      return cfg.lang;
+    }
+  } catch {
+    // Ignore malformed config.json
+  }
+  return null;
+}
+
 const PORT = Number(getArgValue('--port', '9222'));
+const CLI_LANG = getArgValue('--lang', '');
+const LANG = (CLI_LANG && SUPPORTED_LANGS[CLI_LANG]) ? CLI_LANG : (readConfigLang() || 'ja');
 const MODE_COLLECT = args.includes('--collect');
 const MODE_ONCE = args.includes('--once');
 const POLL_INTERVAL_MS = 1500;
@@ -49,24 +80,35 @@ function log(msg) {
   console.log(`[${ts}] [ag-ja] ${msg}`);
 }
 
+function getDictPaths(lang) {
+  const isJa = lang === 'ja';
+  return {
+    dictPath: path.join(DICT_DIR, `${lang}.json`),
+    swarmDictPath: path.join(DICT_DIR, `swarm-${lang}.json`),
+    catalogPath: path.join(DICT_DIR, `catalog-${lang}.json`),
+    catalogPatternsPath: path.join(DICT_DIR, isJa ? 'catalog-patterns.json' : `catalog-patterns-${lang}.json`),
+    overridesPath: path.join(DICT_DIR, isJa ? 'i18n-overrides.json' : `i18n-overrides-${lang}.json`),
+  };
+}
+
 function buildInjectSource() {
   const template = fs.readFileSync(INJECT_PATH, 'utf8');
-  const dictRaw = fs.readFileSync(DICT_PATH, 'utf8');
+  const paths = getDictPaths(LANG);
+  const dictRaw = fs.readFileSync(paths.dictPath, 'utf8');
   // Validate JSON before injecting
   const dictObj = JSON.parse(dictRaw);
 
-  // Merge local bundled catalog-ja.json (~4,036 official+override entries)
-  // and optional plugin dictionaries (e.g. swarm-ja.json) under dict/ja.json
+  // Merge optional bundled catalog-<lang>.json and plugin dictionaries (e.g. swarm-<lang>.json)
   let mergedExact = {};
-  if (fs.existsSync(CATALOG_PATH)) {
-    const catalogObj = JSON.parse(fs.readFileSync(CATALOG_PATH, 'utf8'));
+  if (fs.existsSync(paths.catalogPath)) {
+    const catalogObj = JSON.parse(fs.readFileSync(paths.catalogPath, 'utf8'));
     if (catalogObj && typeof catalogObj === 'object') {
       mergedExact = { ...catalogObj };
     }
   }
   const combinedPatterns = Array.isArray(dictObj.patterns) ? [...dictObj.patterns] : [];
-  if (fs.existsSync(SWARM_DICT_PATH)) {
-    const swarmObj = JSON.parse(fs.readFileSync(SWARM_DICT_PATH, 'utf8'));
+  if (fs.existsSync(paths.swarmDictPath)) {
+    const swarmObj = JSON.parse(fs.readFileSync(paths.swarmDictPath, 'utf8'));
     if (swarmObj?.exact && typeof swarmObj.exact === 'object') {
       Object.assign(mergedExact, swarmObj.exact);
     }
@@ -77,8 +119,8 @@ function buildInjectSource() {
   if (dictObj.exact && typeof dictObj.exact === 'object') {
     Object.assign(mergedExact, dictObj.exact);
   }
-  if (fs.existsSync(CATALOG_PATTERNS_PATH)) {
-    const catPatterns = JSON.parse(fs.readFileSync(CATALOG_PATTERNS_PATH, 'utf8'));
+  if (fs.existsSync(paths.catalogPatternsPath)) {
+    const catPatterns = JSON.parse(fs.readFileSync(paths.catalogPatternsPath, 'utf8'));
     if (Array.isArray(catPatterns)) {
       combinedPatterns.push(...catPatterns);
     }
@@ -91,19 +133,28 @@ function buildInjectSource() {
   };
 
   let overridesObj = {};
-  if (fs.existsSync(OVERRIDES_PATH)) {
-    overridesObj = JSON.parse(fs.readFileSync(OVERRIDES_PATH, 'utf8'));
+  if (fs.existsSync(paths.overridesPath)) {
+    overridesObj = JSON.parse(fs.readFileSync(paths.overridesPath, 'utf8'));
   }
+
+  const langInfo = SUPPORTED_LANGS[LANG] || SUPPORTED_LANGS.ja;
+  const langPayload = {
+    lang: LANG,
+    label: langInfo.label,
+    catalogCandidates: langInfo.catalogCandidates,
+  };
+
   return template
     .replace('__ANTIGRAVITY_JA_DICT__', () => JSON.stringify(combinedDict))
-    .replace('__ANTIGRAVITY_JA_OVERRIDES__', () => JSON.stringify(overridesObj));
+    .replace('__ANTIGRAVITY_JA_OVERRIDES__', () => JSON.stringify(overridesObj))
+    .replace('__ANTIGRAVITY_JA_LANG__', () => JSON.stringify(langPayload));
 }
 
 let currentScript = '';
 try {
   currentScript = buildInjectSource();
 } catch (err) {
-  console.error('[ag-ja] Failed to load inject.js or dict/ja.json:', err.message);
+  console.error(`[ag-l10n] Failed to load inject.js or dict/${LANG}.json:`, err.message);
   process.exit(1);
 }
 
@@ -280,7 +331,7 @@ async function syncTargets() {
       await session.connect();
       await session.inject(currentScript);
       sessions.set(target.id, session);
-      log(`日本語化を適用しました: ${formatTargetLabel(target)}`);
+      log(`翻訳 (${LANG}) を適用しました: ${formatTargetLabel(target)}`);
     } catch (err) {
       session.close();
       log(`ターゲット接続スキップ (${formatTargetLabel(target)}): ${err.message}`);
@@ -358,7 +409,7 @@ function cleanupAndExit(code) {
 process.on('SIGINT', () => cleanupAndExit(0));
 process.on('SIGTERM', () => cleanupAndExit(0));
 
-log(`Antigravity 日本語化デーモンを起動しました (port: ${PORT})。接続待機中...`);
+log(`Antigravity 多言語化デーモンを起動しました (lang: ${LANG}, port: ${PORT})。接続待機中...`);
 startDictWatcher();
 await syncTargets();
 if (!MODE_ONCE && !MODE_COLLECT) {

@@ -1,18 +1,49 @@
 ﻿param(
     [int]$Port = 9222,
+    [string]$Lang = "",
     [string]$AntigravityPath = "$env:LOCALAPPDATA\Programs\antigravity\Antigravity.exe"
 )
 
 $ErrorActionPreference = "Stop"
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $DaemonPath = Join-Path $ScriptDir "daemon.mjs"
+$ConfigPath = Join-Path $ScriptDir "config.json"
+$SelectLangScript = Join-Path $ScriptDir "select-lang.ps1"
 $ShortcutScript = Join-Path $ScriptDir "create-shortcut.ps1"
 $ShortcutMarker = Join-Path $ScriptDir ".shortcut-created"
+$SupportedLangs = @("ja", "zh-CN", "zh-TW", "ko")
 
 if (-not (Test-Path $AntigravityPath)) {
     Write-Host "[エラー] Antigravity.exe が見つかりません: $AntigravityPath" -ForegroundColor Red
     Write-Host "引数 -AntigravityPath でパスを指定してください。"
     exit 1
+}
+
+if (-not $Lang) {
+    if (Test-Path $ConfigPath) {
+        try {
+            $cfg = Get-Content -Path $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
+            if ($cfg.lang -and ($SupportedLangs -contains $cfg.lang)) {
+                $Lang = $cfg.lang
+            }
+        } catch {
+            # Re-prompt if config.json is invalid
+        }
+    }
+}
+
+if (-not $Lang -and (Test-Path $SelectLangScript)) {
+    Write-Host "[初回設定] 表示言語を選択してください..." -ForegroundColor Cyan
+    $chosen = & $SelectLangScript -PassThru
+    if ($LASTEXITCODE -ne 0 -or -not $chosen) {
+        Write-Host "[情報] 言語選択がキャンセルされたため、起動を中止しました。" -ForegroundColor Yellow
+        exit 0
+    }
+    $Lang = ($chosen | Select-Object -Last 1).ToString().Trim()
+}
+
+if (-not $Lang -or -not ($SupportedLangs -contains $Lang)) {
+    $Lang = "ja"
 }
 
 if (-not (Test-Path $ShortcutMarker) -and (Test-Path $ShortcutScript)) {
@@ -57,6 +88,7 @@ if ($cdpReady) {
     )
 }
 
-Write-Host "[起動] 日本語化デーモンを起動します（Antigravity を閉じると自動終了します）..." -ForegroundColor Green
-Write-Host "       アプリ内で [Alt + Shift + J] を押すと日本語 / 英語を即時切替できます。" -ForegroundColor DarkGray
-& node $DaemonPath --port $Port
+Write-Host "[起動] 多言語化デーモンを起動します (lang: $Lang / Antigravity を閉じると自動終了します)..." -ForegroundColor Green
+Write-Host "       アプリ内で [Alt + Shift + J] を押すと翻訳 / 英語を即時切替できます。" -ForegroundColor DarkGray
+Write-Host "       言語を変更したい場合は select-lang.bat を実行してください。" -ForegroundColor DarkGray
+& node $DaemonPath --port $Port --lang $Lang

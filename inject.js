@@ -12,13 +12,13 @@
  *
  * Toggle Japanese / English at any time with: Alt + Shift + J
  */
-(function initAntigravityJaPatch(dictPayload, overridesPayload) {
+(function initAntigravityJaPatch(dictPayload, overridesPayload, langPayload) {
   'use strict';
 
   const GLOBAL_KEY = '__ANTIGRAVITY_JA_PATCH__';
   const STORAGE_KEY = 'antigravity_ja_patch_enabled';
 
-  const PATCH_VERSION = '2.1.0';
+  const PATCH_VERSION = '2.2.0';
 
   // If already initialized with current version, hot-update dictionaries and re-apply
   if (
@@ -26,7 +26,7 @@
     window[GLOBAL_KEY].version === PATCH_VERSION &&
     typeof window[GLOBAL_KEY].updateDictionary === 'function'
   ) {
-    window[GLOBAL_KEY].updateDictionary(dictPayload, overridesPayload);
+    window[GLOBAL_KEY].updateDictionary(dictPayload, overridesPayload, langPayload);
     return;
   }
 
@@ -68,6 +68,10 @@
   let i18nOverrides = {};
   let catalogLoaded = false;
   let enabled = true;
+  let activeLang = (langPayload && typeof langPayload.lang === 'string') ? langPayload.lang : 'ja';
+  let catalogCandidates = (langPayload && Array.isArray(langPayload.catalogCandidates) && langPayload.catalogCandidates.length > 0)
+    ? langPayload.catalogCandidates
+    : [activeLang];
 
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
@@ -199,10 +203,33 @@
     }
   }
 
-  function toJaCatalogUrl(urlStr) {
-    const u = new URL(urlStr, window.location.href);
-    u.pathname = u.pathname.replace(/\/i18n\/en\.json$/i, '/i18n/ja.json');
-    return u.toString();
+  function toLocaleCatalogUrls(urlStr) {
+    const urls = [];
+    for (const code of catalogCandidates) {
+      try {
+        const u = new URL(urlStr, window.location.href);
+        u.pathname = u.pathname.replace(/\/i18n\/en\.json$/i, `/i18n/${code}.json`);
+        urls.push(u.toString());
+      } catch {
+        // Ignore invalid candidate
+      }
+    }
+    return urls;
+  }
+
+  async function fetchFirstAvailableCatalog(urlList) {
+    for (const url of urlList) {
+      try {
+        const resp = await origFetch(url, { credentials: 'same-origin' });
+        const ct = resp?.headers?.get('content-type') || '';
+        if (resp && resp.ok && ct.includes('json')) {
+          return resp;
+        }
+      } catch {
+        // Try next candidate
+      }
+    }
+    return null;
   }
 
   // Hook window.fetch before Antigravity's main.js loads /i18n/en.json
@@ -211,20 +238,19 @@
       const urlStr = typeof input === 'string' ? input : input?.url;
       if (enabled && isEnCatalogUrl(urlStr)) {
         try {
-          const jaUrl = toJaCatalogUrl(urlStr);
-          const [enResp, jaResp] = await Promise.all([
+          const [enResp, locResp] = await Promise.all([
             origFetch(input, init),
-            origFetch(jaUrl, { credentials: 'same-origin' }).catch(() => null),
+            fetchFirstAvailableCatalog(toLocaleCatalogUrls(urlStr)).catch(() => null),
           ]);
 
           const enCT = enResp?.headers?.get('content-type') || '';
-          const jaCT = jaResp?.headers?.get('content-type') || '';
-          if (enResp && enResp.ok && jaResp && jaResp.ok && enCT.includes('json') && jaCT.includes('json')) {
-            const [enCatalog, jaCatalog] = await Promise.all([
+          const locCT = locResp?.headers?.get('content-type') || '';
+          if (enResp && enResp.ok && locResp && locResp.ok && enCT.includes('json') && locCT.includes('json')) {
+            const [enCatalog, locCatalog] = await Promise.all([
               enResp.clone().json(),
-              jaResp.json(),
+              locResp.json(),
             ]);
-            const merged = mergeCatalogs(enCatalog, jaCatalog);
+            const merged = mergeCatalogs(enCatalog, locCatalog);
             populateCatalogExactMap(enCatalog, merged);
             return new Response(JSON.stringify(merged), {
               status: 200,
@@ -247,15 +273,16 @@
     if (!/^https?:$/i.test(window.location.protocol)) return;
     try {
       const baseOrigin = window.location.origin;
-      const [enResp, jaResp] = await Promise.all([
+      const locUrls = catalogCandidates.map((code) => `${baseOrigin}/i18n/${code}.json`);
+      const [enResp, locResp] = await Promise.all([
         origFetch(`${baseOrigin}/i18n/en.json`, { credentials: 'same-origin' }),
-        origFetch(`${baseOrigin}/i18n/ja.json`, { credentials: 'same-origin' }),
+        fetchFirstAvailableCatalog(locUrls),
       ]);
-      const enCT = enResp.headers.get('content-type') || '';
-      const jaCT = jaResp.headers.get('content-type') || '';
-      if (!enResp.ok || !jaResp.ok || !enCT.includes('json') || !jaCT.includes('json')) return;
-      const [enCatalog, jaCatalog] = await Promise.all([enResp.json(), jaResp.json()]);
-      const merged = mergeCatalogs(enCatalog, jaCatalog);
+      const enCT = enResp?.headers?.get('content-type') || '';
+      const locCT = locResp?.headers?.get('content-type') || '';
+      if (!enResp.ok || !locResp || !locResp.ok || !enCT.includes('json') || !locCT.includes('json')) return;
+      const [enCatalog, locCatalog] = await Promise.all([enResp.json(), locResp.json()]);
+      const merged = mergeCatalogs(enCatalog, locCatalog);
       populateCatalogExactMap(enCatalog, merged);
       if (enabled && document.body) {
         walkAndTranslate(document.body);
@@ -586,6 +613,7 @@
     toggle: () => setEnabled(!enabled, false),
     getStats: () => ({
       version: PATCH_VERSION,
+      lang: activeLang,
       enabled,
       catalogLoaded,
       catalogExactCount: catalogExactMap.size,
@@ -596,16 +624,24 @@
       prefixBucketCount: prefixPatternBuckets.size,
       wildcardPatternCount: wildcardPatterns.length,
     }),
-    updateDictionary(nextPayload, nextOverrides) {
-      loadDictionary(nextPayload, nextOverrides);
-      if (!catalogLoaded) {
-        syncBuiltInCatalogs();
-      } else {
-        // Re-sync overrides into catalogExactMap
-        syncBuiltInCatalogs();
+    updateDictionary(nextPayload, nextOverrides, nextLangPayload) {
+      let langChanged = false;
+      if (nextLangPayload && typeof nextLangPayload.lang === 'string' && nextLangPayload.lang !== activeLang) {
+        activeLang = nextLangPayload.lang;
+        catalogCandidates = (Array.isArray(nextLangPayload.catalogCandidates) && nextLangPayload.catalogCandidates.length > 0)
+          ? nextLangPayload.catalogCandidates
+          : [activeLang];
+        catalogExactMap = new Map();
+        catalogLoaded = false;
+        langChanged = true;
       }
-      if (document.body) walkAndTranslate(document.body);
+      loadDictionary(nextPayload, nextOverrides);
+      if (langChanged && document.body) {
+        restoreOriginal(document.body);
+      }
+      syncBuiltInCatalogs();
+      if (enabled && document.body) walkAndTranslate(document.body);
     },
     collectUntranslated,
   };
-})(__ANTIGRAVITY_JA_DICT__, __ANTIGRAVITY_JA_OVERRIDES__);
+})(__ANTIGRAVITY_JA_DICT__, __ANTIGRAVITY_JA_OVERRIDES__, __ANTIGRAVITY_JA_LANG__);

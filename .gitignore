@@ -16,5 +16,6 @@ Desktop.ini
 .env
 .env.*
 
-# Runtime markers
+# Runtime markers & user config
 .shortcut-created
+config.json

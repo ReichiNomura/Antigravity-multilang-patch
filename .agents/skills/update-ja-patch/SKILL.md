@@ -14,13 +14,14 @@ Antigravity 本体のアップデートにより、未翻訳の英語UIが増え
 - **ローカル限定**: CDP 接続は `127.0.0.1` のみ。
 
 ## ファイル構成と役割
-- `daemon.mjs`: CDP 接続、辞書マージ、ホットリロード。`--collect` で未翻訳抽出、`--once` で1回注入。
-- `inject.js`: ブラウザ側で動作する翻訳エンジン本体。
-- `dict/ja.json`: カタログ外ハードコード文言（`"exact"` / `"patterns"`、最優先）。
-- `dict/swarm-ja.json`: Swarm などの機能別辞書（`"exact"` / `"patterns"`）。
-- `dict/i18n-overrides.json`: 公式 i18n カタログの未翻訳・上書き用。
-- `dict/catalog-ja.json`: 公式 i18n カタログベース。
-- `dict/catalog-patterns.json`: カタログ由来パターン。
+- `daemon.mjs`: CDP 接続、辞書マージ、ホットリロード。`--lang ja|zh-CN|zh-TW|ko`、`--collect` で未翻訳抽出、`--once` で1回注入。
+- `inject.js`: ブラウザ側で動作する多言語翻訳エンジン本体。
+- `select-lang.ps1` / `select-lang.bat`: 初回起動時の言語選択画面とデフォルト言語保存（`config.json`）。
+- `dict/ja.json`, `dict/zh-CN.json`, `dict/zh-TW.json`, `dict/ko.json`: 言語別のカタログ外ハードコード文言（`"exact"` / `"patterns"`、最優先）。
+- `dict/swarm-ja.json`: Swarm などの機能別辞書（他言語は `dict/swarm-<lang>.json` を任意追加）。
+- `dict/i18n-overrides.json`: 公式 i18n カタログの未翻訳・上書き用（他言語は `dict/i18n-overrides-<lang>.json` を任意追加）。
+- `dict/catalog-ja.json`: 公式 i18n カタログベース（他言語は `dict/catalog-<lang>.json` を任意追加）。
+- `dict/catalog-patterns.json`: カタログ由来パターン（他言語は `dict/catalog-patterns-<lang>.json` を任意追加）。
 
 ## 手順
 
@@ -51,8 +52,8 @@ Antigravity 本体のアップデートにより、未翻訳の英語UIが増え
 
 ### 4. 検証
 1. 全辞書ファイルの JSON 構文チェックを行う。
-   ```powershell
-   Get-ChildItem dict\*.json | ForEach-Object { Get-Content $_.FullName -Raw | ConvertFrom-Json | Out-Null; "OK: $($_.Name)" }
+   ```bash
+   node -e "const fs=require('fs'); for (const f of fs.readdirSync('dict').filter(x=>x.endsWith('.json'))) { JSON.parse(fs.readFileSync('dict/'+f,'utf8')); console.log('OK:', f); }"
    ```
 2. `daemon.mjs` と `inject.js` の構文チェックを行う。
    ```bash

@@ -1,5 +1,5 @@
 /**
- * Antigravity Desktop App - Non-intrusive Hybrid Localization Engine (v2.0)
+ * Antigravity Desktop App - Non-intrusive Hybrid Localization Engine
  * Injected via CDP (Chrome DevTools Protocol).
  *
  * Strategy:

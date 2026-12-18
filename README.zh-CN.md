@@ -54,4 +54,4 @@
 
 ## 卸载
 
-由于未对应用本体做任何修改，只需删除本文件夹（`Antigravity-ja-patch`）即可完全还原。
+由于未对应用本体做任何修改，只需删除本文件夹（`Antigravity-multilang-patch`）即可完全还原。

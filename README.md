@@ -1,8 +1,8 @@
-# Antigravity Desktop App 日本語化パッチ（非侵入型 CDP 方式）
+# Antigravity Desktop App 多言語化パッチ（非侵入型 CDP 方式）
 
 **日本語** | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [한국어](README.ko.md)
 
-Google Antigravity デスクトップアプリ（Electron 版）の UI を、**アプリ本体ファイルを一切書き換えずに**日本語化するための軽量パッチです。
+Google Antigravity デスクトップアプリ（Electron 版）の UI を、**アプリ本体ファイルを一切書き換えずに**多言語化（日本語・簡体字中国語・繁体字中国語・韓国語）するための軽量パッチです。
 
 ## 特徴
 
@@ -54,4 +54,4 @@ Antigravity のバージョンアップで未翻訳文言が増えたり、翻�
 
 ## アンインストール
 
-アプリ本体を一切変更していないため、このフォルダ（`Antigravity-ja-patch`）を削除するだけで完全に元に戻ります。
+アプリ本体を一切変更していないため、このフォルダ（`Antigravity-multilang-patch`）を削除するだけで完全に元に戻ります。

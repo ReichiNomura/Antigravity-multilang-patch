@@ -54,4 +54,4 @@
 
 ## 解除安裝
 
-由於完全沒有修改應用程式本體，只要刪除此資料夾（`Antigravity-ja-patch`）即可完整還原。
+由於完全沒有修改應用程式本體，只要刪除此資料夾（`Antigravity-multilang-patch`）即可完整還原。

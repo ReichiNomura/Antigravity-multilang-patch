@@ -6,11 +6,22 @@
 $ErrorActionPreference = "Stop"
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $DaemonPath = Join-Path $ScriptDir "daemon.mjs"
+$ShortcutScript = Join-Path $ScriptDir "create-shortcut.ps1"
+$ShortcutMarker = Join-Path $ScriptDir ".shortcut-created"
 
 if (-not (Test-Path $AntigravityPath)) {
     Write-Host "[エラー] Antigravity.exe が見つかりません: $AntigravityPath" -ForegroundColor Red
     Write-Host "引数 -AntigravityPath でパスを指定してください。"
     exit 1
+}
+
+if (-not (Test-Path $ShortcutMarker) -and (Test-Path $ShortcutScript)) {
+    try {
+        Write-Host "[初回設定] ショートカットを作成しています..." -ForegroundColor Cyan
+        & $ShortcutScript -Port $Port -AntigravityPath $AntigravityPath
+    } catch {
+        Write-Host "[警告] ショートカットの自動作成に失敗しました: $($_.Exception.Message)" -ForegroundColor Yellow
+    }
 }
 
 if (-not (Get-Command node -ErrorAction SilentlyContinue)) {

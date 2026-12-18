@@ -1,0 +1,4017 @@
+[
+  {
+    "regex": "^Give each Best of N fork its own clone of your Git repository instead of a copy-on-write overlay\\. Each fork is then a real repository, so commits it makes are kept when you choose it as the winner\\. Forks take longer to create, and the wait grows with the size of your repository\\. See (.+?)\\.$",
+    "replace": "コピーオンライト オーバーレイではなく、Best of N の各フォークに Git リポジトリの専用クローンを作成します。各フォークが実際のリポジトリとなるため、採用するフォークとして選択した際にそのコミットが保持されます。フォークの作成には時間がかかり、待機時間はリポジトリのサイズに応じて長くなります。詳しくは $1 をご覧ください。",
+    "prefix": "Give"
+  },
+  {
+    "regex": "^(.+?) does not collect any of your prompts, content, or model responses but does collect general usage patterns such as feature adoption and active user counts \\(“product analytics”\\)\\. Telemetry data will be handled in accordance with the Google Privacy Policy\\.$",
+    "replace": "$1 は、プロンプト、コンテンツ、モデルの回答を一切収集しませんが、機能の利用状況やアクティブ ユーザー数などの一般的な利用パターン（「プロダクト アナリティクス」）は収集します。テレメトリ データは、Google プライバシー ポリシーに従って取り扱われます。",
+    "prefix": ""
+  },
+  {
+    "regex": "^Telemetry is disabled for enterprise and Google Cloud plans\\. (.+?) does not collect any of your prompts, content, or model responses, but still collects general usage patterns \\(e\\.g\\., feature adoption, active user counts\\)\\.$",
+    "replace": "エンタープライズおよび Google Cloud プランではテレメトリが無効です。$1 はプロンプト、コンテンツ、モデルの応答を収集しませんが、一般的な利用状況（機能の利用率、アクティブユーザー数など）は引き続き収集します。",
+    "prefix": "Tele"
+  },
+  {
+    "regex": "^Telemetry is turned off for your account\\. This means (.+?) does not collect any of your prompts, content, or model responses, but will still collect general usage patterns \\(e\\.g\\., feature adoption, active user counts\\)\\.$",
+    "replace": "お使いのアカウントでは、テレメトリがオフになっています。これにより、$1 がプロンプト、コンテンツ、モデルの回答を収集することはありませんが、一般的な使用パターン（機能の導入状況、アクティブ ユーザー数など）は引き続き収集します。",
+    "prefix": "Tele"
+  },
+  {
+    "regex": "^Telemetry is turned off for your account\\. (.+?) does not collect any of your prompts, content, or model responses but will still collect general usage patterns \\(e\\.g\\., feature adoption, active user counts\\)\\.$",
+    "replace": "ご利用のアカウントではテレメトリがオフになっています。$1 は、プロンプト、コンテンツ、モデルの回答を一切収集しませんが、一般的な利用パターン（例: 機能の利用状況、アクティブ ユーザー数）は引き続き収集します。",
+    "prefix": "Tele"
+  },
+  {
+    "regex": "^Can't access \"(.+?)\"\\. macOS privacy settings are blocking Antigravity from this location\\. Allow Antigravity in System Settings > Privacy & Security > Files and Folders \\(or Full Disk Access\\)\\.$",
+    "replace": "「$1」にアクセスできません。macOS のプライバシー設定により、この場所への Antigravity のアクセスがブロックされています。[システム設定] > [プライバシーとセキュリティ] > [ファイルとフォルダ]（または [フルディスク アクセス]）で Antigravity を許可してください。",
+    "prefix": "Can'"
+  },
+  {
+    "regex": "^Web search prioritized results from (.+?)\\. The LLM decided that this would yield the best results\\. If this is not desired, you can simply tell the agent to search without a domain filter\\.$",
+    "replace": "ウェブ検索で $1 の結果が優先されました。LLM がこれにより最良の結果が得られると判断しました。望ましくない場合は、ドメイン フィルタなしで検索するようエージェントに指示できます。",
+    "prefix": "Web "
+  },
+  {
+    "regex": "^this site normally uses encryption to protect your information\\. When the browser tried to connect to this site this time, the website sent back unusual and incorrect credentials\\. (.+?)$",
+    "replace": "このサイトでは通常、暗号化して情報を保護しています。今回、ブラウザからこのサイトへの接続を試みた際、このウェブサイトからいつもとは異なる誤った認証情報が返されました。$1",
+    "prefix": "this"
+  },
+  {
+    "regex": "^This means (.+?) does not collect any of your prompts, content, or model responses, but will still collect general usage patterns \\(e\\.g\\., feature adoption, active user counts\\)\\.$",
+    "replace": "つまり $1 はプロンプト、コンテンツ、モデルの応答を収集しませんが、一般的な利用状況（機能の利用率、アクティブユーザー数など）は引き続き収集します。",
+    "prefix": "This"
+  },
+  {
+    "regex": "^Many external websites \\(such as Google Search, GitHub, or Wikipedia\\) restrict iframe embedding via (.+?) or (.+?)\\. If a page fails to load, use the (.+?) icon in the URL bar\\.$",
+    "replace": "多くの外部ウェブサイト（Google 検索、GitHub、Wikipedia など）は、$1 や $2 によって iframe での埋め込みを制限しています。ページを読み込めない場合は、URL バーの「$3」アイコンを使用してください。",
+    "prefix": "Many"
+  },
+  {
+    "regex": "^Permanently delete your (.+?) conversations, projects, scheduled tasks, connected plugins and settings\\. Data in the desktop app and your Google account are not affected\\.$",
+    "replace": "$1 の会話、プロジェクト、スケジュールされたタスク、接続済みのプラグイン、設定を完全に削除します。デスクトップ アプリのデータや Google アカウントには影響しません。",
+    "prefix": "Perm"
+  },
+  {
+    "regex": "^Customize your experience across the agent, plugins, and product from the settings and marketplace\\. We won’t show you ads or let advertisers influence what (.+?) says\\.$",
+    "replace": "設定やマーケットプレイスから、エージェント、プラグイン、製品全体のエクスペリエンスをカスタマイズできます。広告を表示したり、広告主が $1 の回答に影響を与えたりすることはありません。",
+    "prefix": "Cust"
+  },
+  {
+    "regex": "^(.+?) does not collect any of your prompts, content, or model responses but will still collect general usage patterns \\(e\\.g\\., feature adoption, active user counts\\)\\.$",
+    "replace": "$1 はプロンプト、コンテンツ、モデルの応答を収集しませんが、一般的な利用状況（機能の利用率、アクティブユーザー数など）は引き続き収集します。",
+    "prefix": ""
+  },
+  {
+    "regex": "^Plugins are packaged collections of skills and MCPs to help the Agent in (.+?) work with Google developer products\\. You can always change your choices in Settings\\.$",
+    "replace": "プラグインは、$1 のエージェントが Google 開発者プロダクトで作業するのをサポートするスキルと MCP のパッケージ済みコレクションです。選択内容はいつでも [設定] で変更できます。",
+    "prefix": "Plug"
+  },
+  {
+    "regex": "^Pages load without iframe restrictions\\. Take control at any time to pause the agent, or open a (.+?) tab when a site needs your personal sign-in or security key\\.$",
+    "replace": "iframe 制限なしでページを読み込みます。いつでも操作を引き継いでエージェントを一時停止でき、サインインやセキュリティキーが必要なサイトは $1 タブで開けます。",
+    "prefix": "Page"
+  },
+  {
+    "regex": "^Environment variable \"(.+?)\" is already used by an Environment Variable \\(\"(.+?)\"\\) in this scope\\. Choose a different name or delete the existing credential\\.$",
+    "replace": "環境変数「$1」は、このスコープの環境変数（「$2」）ですでに使用されています。別の名前を選択するか、既存の認証情報を削除してください。",
+    "prefix": "Envi"
+  },
+  {
+    "regex": "^(.+?)’s agents are powerful and will help you get a lot done better and faster than before, but still make sure to verify the actions taken by the agent\\.$",
+    "replace": "$1 のエージェントは強力で、これまで以上に多くの作業をより良く、より速く進めるのに役立ちますが、エージェントが行った操作は必ず確認してください。",
+    "prefix": ""
+  },
+  {
+    "regex": "^Environment variable \"(.+?)\" is already used by a Network Secret \\(\"(.+?)\"\\) in this scope\\. Choose a different key or delete the existing credential\\.$",
+    "replace": "環境変数「$1」は、このスコープのネットワーク シークレット（「$2」）ですでに使用されています。別のキーを選択するか、既存の認証情報を削除してください。",
+    "prefix": "Envi"
+  },
+  {
+    "regex": "^Environment variable \"(.+?)\" is already used by an Environment Variable in this scope\\. Choose a different name or delete the existing credential\\.$",
+    "replace": "環境変数「$1」は、このスコープの環境変数ですでに使用されています。別の名前を選択するか、既存の認証情報を削除してください。",
+    "prefix": "Envi"
+  },
+  {
+    "regex": "^Environment variable \"(.+?)\" is already used by another credential in this scope\\. Choose a different name or replace the existing credential\\.$",
+    "replace": "環境変数「$1」は、このスコープの別の認証情報ですでに使用されています。別の名前を選択するか、既存の認証情報を置き換えてください。",
+    "prefix": "Envi"
+  },
+  {
+    "regex": "^Environment variable \"(.+?)\" is already used by another credential in this scope\\. Choose a different key or replace the existing credential\\.$",
+    "replace": "環境変数「$1」は、このスコープの別の認証情報ですでに使用されています。別のキーを選択するか、既存の認証情報を置き換えてください。",
+    "prefix": "Envi"
+  },
+  {
+    "regex": "^Agents created by (.+?) run in a dedicated workspace with its own permissions, which you can change anytime in the workspace settings page\\.$",
+    "replace": "$1 によって作成されたエージェントは、独自の権限を持つ専用のワークスペースで実行されます。権限はワークスペースの設定ページでいつでも変更できます。",
+    "prefix": "Agen"
+  },
+  {
+    "regex": "^This plugin's source is in (.+?), which can have looser review standards than standard Google code\\. Review its contents before installing\\.$",
+    "replace": "このプラグインのソースは $1 にあり、標準の Google コードよりもレビュー基準が緩やかな場合があります。インストールする前に内容を確認してください。",
+    "prefix": "This"
+  },
+  {
+    "regex": "^This skill's source is in (.+?), which can have looser review standards than standard Google code\\. Review its contents before installing\\.$",
+    "replace": "このスキルのソースは $1 にあり、標準の Google コードよりもレビュー基準が緩やかな場合があります。インストールする前に内容を確認してください。",
+    "prefix": "This"
+  },
+  {
+    "regex": "^Environment variable \"(.+?)\" is already used by a Network Secret in this scope\\. Choose a different key or delete the existing credential\\.$",
+    "replace": "環境変数「$1」は、このスコープのネットワーク シークレットですでに使用されています。別のキーを選択するか、既存の認証情報を削除してください。",
+    "prefix": "Envi"
+  },
+  {
+    "regex": "^Agents created by (.+?) run in a dedicated project with its own permissions, which you can change anytime in the project settings page\\.$",
+    "replace": "$1 によって作成されたエージェントは、独自の権限を持つ専用のプロジェクトで実行されます。権限はプロジェクトの設定ページでいつでも変更できます。",
+    "prefix": "Agen"
+  },
+  {
+    "regex": "^Environment variable \"(.+?)\" is already used by \"(.+?)\" in this scope\\. Choose a different name or replace the existing credential\\.$",
+    "replace": "環境変数「$1」は、このスコープの「$2」ですでに使用されています。別の名前を選択するか、既存の認証情報を置き換えてください。",
+    "prefix": "Envi"
+  },
+  {
+    "regex": "^Environment variable \"(.+?)\" is already used by \"(.+?)\" in this scope\\. Choose a different key or replace the existing credential\\.$",
+    "replace": "環境変数「$1」は、このスコープの「$2」ですでに使用されています。別のキーを選択するか、既存の認証情報を置き換えてください。",
+    "prefix": "Envi"
+  },
+  {
+    "regex": "^Attackers might be trying to steal your information from (.+?) \\(for example, passwords, messages, or credit cards\\)\\.$",
+    "replace": "攻撃者が $1 からあなたの情報（パスワード、メッセージ、クレジットカード情報など）を盗もうとしている可能性があります。",
+    "prefix": "Atta"
+  },
+  {
+    "regex": "^Project (.+?) already exists for this combination of folders\\. Would you like to continue using it or make a new one\\?$",
+    "replace": "このフォルダの組み合わせにはプロジェクト「$1」がすでに存在します。引き続き使用しますか、それとも新しく作成しますか？",
+    "prefix": "Proj"
+  },
+  {
+    "regex": "^Environment variable name can only use letters, numbers, and underscores, and cannot start with a number or (.+?)\\.$",
+    "replace": "環境変数名に使用できるのは英字、数字、アンダースコアのみで、数字や $1 で始めることはできません。",
+    "prefix": "Envi"
+  },
+  {
+    "regex": "^You need at least (.+?) AI Credits to send messages\\. To continue using this model now, purchase more AI Credits\\.$",
+    "replace": "メッセージを送信するには、少なくとも $1 AI クレジットが必要です。今すぐこのモデルを引き続き使用するには、追加の AI クレジットを購入してください。",
+    "prefix": "You "
+  },
+  {
+    "regex": "^You need at least (.+?) AI Credits to send messages\\. To continue using (.+?) now, purchase more AI Credits\\.$",
+    "replace": "メッセージを送信するには、少なくとも $1 AI クレジットが必要です。今すぐ $2 を引き続き使用するには、追加の AI クレジットを購入してください。",
+    "prefix": "You "
+  },
+  {
+    "regex": "^Chrome blocked cookie access while running\\. Open (.+?) in Chrome, turn on remote debugging, then try again\\.$",
+    "replace": "実行中の Chrome によって Cookie へのアクセスがブロックされました。Chrome で $1 を開き、リモート デバッグをオンにしてからもう一度お試しください。",
+    "prefix": "Chro"
+  },
+  {
+    "regex": "^No server is listening on port (.+?) inside the (.+?) workspace\\. Start it, or ask the agent to, then retry\\.$",
+    "replace": "$2 ワークスペース内のポート $1 でリッスンしているサーバーがありません。サーバーを起動するか、エージェントに起動を依頼してから再試行してください。",
+    "prefix": "No s"
+  },
+  {
+    "regex": "^Automatically create a new (.+?) workspace when the conversation starts, Worktree from (.+?), and reuse (.+?)$",
+    "replace": "会話の開始時に新しい $1 ワークスペースを自動的に作成し、$2 からワークツリーを作成して $3 を再利用します",
+    "prefix": "Auto"
+  },
+  {
+    "regex": "^Enter a valid public https:// URL for (.+?) with only a hostname \\(no path, port, query, or IP address\\)\\.$",
+    "replace": "$1 には、ホスト名のみの有効な公開 https:// URL を入力してください（パス、ポート、クエリ、IP アドレスは指定できません）。",
+    "prefix": "Ente"
+  },
+  {
+    "regex": "^Project (.+?) already exists for this folder\\. Would you like to continue using it or make a new one\\?$",
+    "replace": "このフォルダにはプロジェクト「$1」がすでに存在します。引き続き使用しますか、それとも新しく作成しますか？",
+    "prefix": "Proj"
+  },
+  {
+    "regex": "^These plugins in (.+?) may have looser code review\\. Review their contents before adding the bundle\\.$",
+    "replace": "「$1」に含まれるこれらのプラグインは、コード レビューの基準が緩い可能性があります。バンドルを追加する前に内容を確認してください。",
+    "prefix": "Thes"
+  },
+  {
+    "regex": "^Resume the conversation to start its workspace again, then start the server on port (.+?) and retry\\.$",
+    "replace": "会話を再開してワークスペースを再び起動し、ポート $1 でサーバーを起動してから再試行してください。",
+    "prefix": "Resu"
+  },
+  {
+    "regex": "^Environment variable \"(.+?)\" is reserved by the system and cannot be used\\. Choose a different name\\.$",
+    "replace": "環境変数「$1」はシステムで予約されているため使用できません。別の名前を選択してください。",
+    "prefix": "Envi"
+  },
+  {
+    "regex": "^Environment variable \"(.+?)\" is reserved by the system and cannot be used\\. Choose a different key\\.$",
+    "replace": "環境変数「$1」はシステムで予約されているため使用できません。別のキーを選択してください。",
+    "prefix": "Envi"
+  },
+  {
+    "regex": "^You need more AI Credits to send messages\\. To continue using (.+?) now, purchase more AI Credits\\.$",
+    "replace": "メッセージを送信するには、さらに AI クレジットが必要です。今すぐ $1 を引き続き使用するには、追加の AI クレジットを購入してください。",
+    "prefix": "You "
+  },
+  {
+    "regex": "^(.+?) waits while you use its tab; other agents keep working\\. Select Done to hand the tab back\\.$",
+    "replace": "タブを操作している間、$1 は待機しますが、他のエージェントは作業を続けます。タブを戻すには、[完了] を選択してください。",
+    "prefix": ""
+  },
+  {
+    "regex": "^This plugin in (.+?) may have looser code review\\. Review its contents before adding the bundle\\.$",
+    "replace": "「$1」に含まれるこのプラグインは、コード レビューの基準が緩い可能性があります。バンドルを追加する前に内容を確認してください。",
+    "prefix": "This"
+  },
+  {
+    "regex": "^Your quota for this model will reset on (.+?)\\. Switch to another available model to continue\\.$",
+    "replace": "このモデルの割り当ては $1 にリセットされます。続行するには、利用可能な別のモデルに切り替えてください。",
+    "prefix": "Your"
+  },
+  {
+    "regex": "^File exceeds the (.+?)MB display limit \\((.+?)MB\\), so it can't be opened or downloaded here\\.$",
+    "replace": "ファイルが $1 MB の表示上限（$2 MB）を超えているため、ここでは開いたりダウンロードしたりできません。",
+    "prefix": "File"
+  },
+  {
+    "regex": "^Key can only use letters, numbers, and underscores, and cannot start with a number or (.+?)\\.$",
+    "replace": "キーに使用できるのは英字、数字、アンダースコアのみで、数字や $1 で始めることはできません。",
+    "prefix": "Key "
+  },
+  {
+    "regex": "^Automatically create a new (.+?) workspace when the conversation starts, Worktree from (.+?)$",
+    "replace": "会話の開始時に新しい $1 ワークスペースを自動的に作成し、$2 からワークツリーを作成します",
+    "prefix": "Auto"
+  },
+  {
+    "regex": "^When toggled on, (.+?) collects usage data to help Google enhance performance and features\\.$",
+    "replace": "オンにすると、$1 は Google がパフォーマンスと機能を強化できるように利用状況データを収集します。",
+    "prefix": "When"
+  },
+  {
+    "regex": "^Your quota for (.+?) will reset on (.+?)\\. Switch to another available model to continue\\.$",
+    "replace": "$1 の割り当ては $2 にリセットされます。続行するには、利用可能な別のモデルに切り替えてください。",
+    "prefix": "Your"
+  },
+  {
+    "regex": "^Automatically create a new (.+?) workspace when the conversation starts, and reuse (.+?)$",
+    "replace": "会話の開始時に新しい $1 ワークスペースを自動的に作成し、$2 を再利用します",
+    "prefix": "Auto"
+  },
+  {
+    "regex": "^Configure global network secrets and environment variables for your (.+?) environments\\.$",
+    "replace": "$1 環境用のグローバルなネットワーク シークレットと環境変数を設定します。",
+    "prefix": "Conf"
+  },
+  {
+    "regex": "^(.+?) has stopped; other agents keep working\\. The tab is yours until you select Done\\.$",
+    "replace": "$1 は停止していますが、他のエージェントは作業を続けます。[完了] を選択するまで、このタブを操作できます。",
+    "prefix": ""
+  },
+  {
+    "regex": "^Your quota for (.+?) has been reached\\. Switch to another available model to continue\\.$",
+    "replace": "$1 の割り当てに達しました。続行するには、利用可能な別のモデルに切り替えてください。",
+    "prefix": "Your"
+  },
+  {
+    "regex": "^There was an error determining the code changes that this undo action will make: (.+?)$",
+    "replace": "この元に戻す操作によるコードの変更を確認中にエラーが発生しました: $1",
+    "prefix": "Ther"
+  },
+  {
+    "regex": "^Microphone access for (.+?) was denied\\. Quit and reopen the app to be asked again\\.$",
+    "replace": "$1 でのマイクへのアクセスが拒否されました。確認を再度表示するには、アプリを終了して開き直してください。",
+    "prefix": "Micr"
+  },
+  {
+    "regex": "^Recording shortcut for (.+?)\\. Press keys to bind, Enter to save, Escape to cancel\\.$",
+    "replace": "$1 のショートカットを記録しています。キーを押してバインドし、Enter キーで保存、Esc キーでキャンセルします。",
+    "prefix": "Reco"
+  },
+  {
+    "regex": "^Connect an account for (.+?) so the agent can run automations while you're offline\\.$",
+    "replace": "オフライン中でもエージェントが自動化を実行できるように、$1 のアカウントを接続してください。",
+    "prefix": "Conn"
+  },
+  {
+    "regex": "^(.+?) may have looser code review\\. Review their contents before adding the bundle\\.$",
+    "replace": "$1はコード レビューの基準が緩やかな場合があります。バンドルを追加する前にそれぞれの内容を確認してください。",
+    "prefix": ""
+  },
+  {
+    "regex": "^A personal skill named (.+?) already exists\\. Replace it with the selected folder\\?$",
+    "replace": "「$1」という個人スキルはすでに存在します。選択したフォルダで置き換えますか？",
+    "prefix": "A pe"
+  },
+  {
+    "regex": "^Allow stays disabled until (.+?) verifies this app\\. You can wait, retry, or deny\\.$",
+    "replace": "$1 がこのアプリを確認するまで、「許可」は無効のままになります。待機、再試行、または拒否できます。",
+    "prefix": "Allo"
+  },
+  {
+    "regex": "^(.+?) may have looser code review\\. Review its contents before adding the bundle\\.$",
+    "replace": "$1はコード レビューの基準が緩やかな場合があります。バンドルを追加する前に内容を確認してください。",
+    "prefix": ""
+  },
+  {
+    "regex": "^Credentials expire in (.+?)\\. Refresh credentials to keep this automation running$",
+    "replace": "認証情報の有効期限まであと $1 です。この自動化を実行し続けるには、認証情報を更新してください。",
+    "prefix": "Cred"
+  },
+  {
+    "regex": "^The (.+?) MCP server requires configuration parameters before it can be started\\.$",
+    "replace": "$1 MCP サーバーを起動するには、構成パラメータが必要です。",
+    "prefix": "The "
+  },
+  {
+    "regex": "^Couldn’t verify this app with (.+?)\\. Allow stays disabled — deny this request\\.$",
+    "replace": "$1 でこのアプリを確認できませんでした。「許可」は無効のままになります。このリクエストを拒否してください。",
+    "prefix": "Coul"
+  },
+  {
+    "regex": "^Intended primarily for previewing local development servers \\(e\\.g\\., (.+?)\\)\\.$",
+    "replace": "主にローカル開発サーバーのプレビューに使用します（例: $1）。",
+    "prefix": "Inte"
+  },
+  {
+    "regex": "^Sign up for newsletters, tips and tricks, and other notifications about (.+?)\\.$",
+    "replace": "$1 に関するニュースレター、活用のヒント、その他のお知らせの配信に登録します。",
+    "prefix": "Sign"
+  },
+  {
+    "regex": "^Always isn't offered for (.+?): it can reach your messages, files, or the web\\.$",
+    "replace": "$1 では「常に許可」を利用できません。メッセージ、ファイル、またはウェブにアクセスできるためです。",
+    "prefix": "Alwa"
+  },
+  {
+    "regex": "^Inspect live bindings or record custom key chords filtered to (.+?) commands\\.$",
+    "replace": "$1 コマンドで絞り込まれた現在の割り当てを確認、またはカスタムキーコードを記録します。",
+    "prefix": "Insp"
+  },
+  {
+    "regex": "^Check if there is a typo in (.+?), or open the page in your external browser\\.$",
+    "replace": "$1 にタイプミスがないか確認するか、外部ブラウザでページを開いてください。",
+    "prefix": "Chec"
+  },
+  {
+    "regex": "^Couldn’t verify this app with (.+?)\\. Allow stays disabled — retry or deny\\.$",
+    "replace": "$1 でこのアプリを確認できませんでした。「許可」は無効のままになります。再試行するか、拒否してください。",
+    "prefix": "Coul"
+  },
+  {
+    "regex": "^(.+?) is no longer available\\. Runs will fail until you pick another model\\.$",
+    "replace": "$1 は使用できなくなりました。別のモデルを選択するまで実行は失敗します。",
+    "prefix": ""
+  },
+  {
+    "regex": "^Receive product updates, tips, and promotions from Google (.+?) via email\\.$",
+    "replace": "Google $1 からの製品アップデート、ヒント、プロモーションをメールで受信します。",
+    "prefix": "Rece"
+  },
+  {
+    "regex": "^You don't have access to this (.+?) link, so its title couldn't be added\\.$",
+    "replace": "この $1 リンクへのアクセス権がないため、タイトルを追加できませんでした。",
+    "prefix": "You "
+  },
+  {
+    "regex": "^Clearing cookies and site data for (.+?) may sign you out of this site\\.$",
+    "replace": "$1 の Cookie とサイトデータを削除すると、このサイトからログアウトされる場合があります。",
+    "prefix": "Clea"
+  },
+  {
+    "regex": "^Server domain is not allowed for this plugin\\. Allowed domains: (.+?)\\.$",
+    "replace": "このプラグインでは許可されていないサーバードメインです。許可ドメイン: $1。",
+    "prefix": "Serv"
+  },
+  {
+    "regex": "^Automatically create a new (.+?) workspace when the conversation starts$",
+    "replace": "会話の開始時に新しい $1 ワークスペースを自動的に作成します",
+    "prefix": "Auto"
+  },
+  {
+    "regex": "^A project's private resources must all belong to one owner \\((.+?)\\)\\.$",
+    "replace": "プロジェクトの非公開リソースは、すべて同じオーナー（$1）に属している必要があります。",
+    "prefix": "A pr"
+  },
+  {
+    "regex": "^Are you sure you want to delete (.+?)\\? This action cannot be undone\\.$",
+    "replace": "$1 を削除してもよろしいですか？この操作は元に戻せません。",
+    "prefix": "Are "
+  },
+  {
+    "regex": "^Your 5-hour usage limit has been reached\\. It will refresh on (.+?)\\.$",
+    "replace": "5 時間の使用量の上限に達しました。$1 に更新されます。",
+    "prefix": "Your"
+  },
+  {
+    "regex": "^Context window about (.+?)% full, compacted since the last response$",
+    "replace": "コンテキスト ウィンドウは約 $1% 使用されており、前回の回答以降に圧縮されました",
+    "prefix": "Cont"
+  },
+  {
+    "regex": "^Error: Artifacts from (.+?) conversations are not available here\\.$",
+    "replace": "エラー: $1 の会話のアーティファクトはここでは利用できません。",
+    "prefix": "Erro"
+  },
+  {
+    "regex": "^Configure what the agent can do in local and (.+?) conversations\\.$",
+    "replace": "ローカルと $1 の会話でエージェントが実行できる操作を設定します。",
+    "prefix": "Conf"
+  },
+  {
+    "regex": "^You're signing in on (.+?)\\. Your sign-in stays on that machine\\.$",
+    "replace": "$1 にログインしています。ログイン状態はそのマシンに保持されます。",
+    "prefix": "You'"
+  },
+  {
+    "regex": "^The folder “(.+?)” does not exist\\. Would you like to create it\\?$",
+    "replace": "フォルダ「$1」は存在しません。作成しますか？",
+    "prefix": "The "
+  },
+  {
+    "regex": "^Messaging subagents isn't supported in (.+?) conversations yet\\.$",
+    "replace": "$1 の会話では、サブエージェントへのメッセージ送信はまだサポートされていません。",
+    "prefix": "Mess"
+  },
+  {
+    "regex": "^Hook will only trigger if the tool name matches (.+?) or (.+?)\\.$",
+    "replace": "ツール名が $1 または $2 と一致する場合にのみフックがトリガーされます。",
+    "prefix": "Hook"
+  },
+  {
+    "regex": "^Opened from (.+?) — edits here update the single shared list\\.$",
+    "replace": "$1 から開きました — ここでの編集は共通リストに反映されます。",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^Configure global network secrets for your (.+?) environments\\.$",
+    "replace": "$1 環境用のグローバルなネットワーク シークレットを設定します。",
+    "prefix": "Conf"
+  },
+  {
+    "regex": "^Model unavailable, retrying in (.+?)s \\(attempt (.+?)/(.+?)\\)$",
+    "replace": "モデルを利用できません。$1 秒後に再試行します（試行 $2/$3）",
+    "prefix": "Mode"
+  },
+  {
+    "regex": "^Requesting permission to grant administrator access for (.+?)$",
+    "replace": "$1 に管理者アクセス権を付与する権限をリクエストしています",
+    "prefix": "Requ"
+  },
+  {
+    "regex": "^(.+?) file uploads are not currently supported in remote mode$",
+    "replace": "リモート モードでは、$1 ファイルのアップロードは現在サポートされていません",
+    "prefix": ""
+  },
+  {
+    "regex": "^MCP server \"(.+?)\" does not have any installation commands\\.$",
+    "replace": "MCP サーバー「$1」にはインストール コマンドがありません。",
+    "prefix": "MCP "
+  },
+  {
+    "regex": "^MCP server \"(.+?)\" does not have a supported configuration\\.$",
+    "replace": "MCP サーバー「$1」にはサポートされている構成がありません。",
+    "prefix": "MCP "
+  },
+  {
+    "regex": "^Couldn't load older messages, retry, showing (.+?) of (.+?)$",
+    "replace": "古いメッセージを読み込めませんでした、再試行、$2 件中 $1 件を表示",
+    "prefix": "Coul"
+  },
+  {
+    "regex": "^Sign-ins to (.+?) are kept in the cloud with your account\\.$",
+    "replace": "$1 へのログイン情報は、アカウントとともにクラウドに保存されます。",
+    "prefix": "Sign"
+  },
+  {
+    "regex": "^An embedded page at (.+?) wants to connect to a serial port$",
+    "replace": "$1 の埋め込みページがシリアル ポートへの接続を要求しています",
+    "prefix": "An e"
+  },
+  {
+    "regex": "^There are currently no Build with (.+?) plugins available\\.$",
+    "replace": "現在利用可能な $1 プラグインはありません。",
+    "prefix": "Ther"
+  },
+  {
+    "regex": "^Hook will only trigger if the tool name starts with (.+?)\\.$",
+    "replace": "ツール名が $1 で始まる場合にのみフックがトリガーされます。",
+    "prefix": "Hook"
+  },
+  {
+    "regex": "^Low contrast ratio \\((.+?):1\\)\\. Text may be hard to read\\.$",
+    "replace": "コントラスト比が低くなっています（$1:1）。テキストが読みにくくなる可能性があります。",
+    "prefix": "Low "
+  },
+  {
+    "regex": "^Cannot add folder: \"(.+?)\" is not a valid folder location\\.$",
+    "replace": "フォルダを追加できません: 「$1」は有効なフォルダの場所ではありません。",
+    "prefix": "Cann"
+  },
+  {
+    "regex": "^Can’t create this path — “(.+?)” is a file, not a folder\\.$",
+    "replace": "このパスを作成できません。「$1」はフォルダではなくファイルです。",
+    "prefix": "Can’"
+  },
+  {
+    "regex": "^An embedded page at (.+?) wants to connect to a USB device$",
+    "replace": "$1 の埋め込みページが USB デバイスへの接続を要求しています",
+    "prefix": "An e"
+  },
+  {
+    "regex": "^View archived in the sidebar \\((.+?) Customize Sidebar\\)\\.$",
+    "replace": "アーカイブ済みの会話はサイドバー（$1 [サイドバーをカスタマイズ]）から表示できます。",
+    "prefix": "View"
+  },
+  {
+    "regex": "^An embedded page at (.+?) wants to connect to a HID device$",
+    "replace": "$1 の埋め込みページが HID デバイスへの接続を要求しています",
+    "prefix": "An e"
+  },
+  {
+    "regex": "^This window's agents, files, and terminals are on (.+?)\\.$",
+    "replace": "このウィンドウのエージェント、ファイル、ターミナルは $1 上にあります。",
+    "prefix": "This"
+  },
+  {
+    "regex": "^MCP server \"(.+?)\" does not have a remote configuration\\.$",
+    "replace": "MCP サーバー「$1」にはリモート構成がありません。",
+    "prefix": "MCP "
+  },
+  {
+    "regex": "^Enter credentials directly in (.+?), then reply in chat\\.$",
+    "replace": "$1 に直接認証情報を入力してから、チャットで返信してください。",
+    "prefix": "Ente"
+  },
+  {
+    "regex": "^Hook will only trigger if the tool name matches (.+?)\\.$",
+    "replace": "ツール名が $1 と一致する場合にのみフックがトリガーされます。",
+    "prefix": "Hook"
+  },
+  {
+    "regex": "^(.+?) is no longer available\\. Runs use (.+?) instead\\.$",
+    "replace": "$1 は使用できなくなりました。実行時は代わりに $2 が使用されます。",
+    "prefix": ""
+  },
+  {
+    "regex": "^Checkpoint #(.+?) \\(Steps (.+?)–(.+?)\\) \\(Intent Only\\)$",
+    "replace": "チェックポイント #$1（ステップ $2～$3）（意図のみ）",
+    "prefix": "Chec"
+  },
+  {
+    "regex": "^Added MCP server \"(.+?)\", but it failed to start: (.+?)$",
+    "replace": "MCP サーバー「$1」を追加しましたが、起動できませんでした: $2",
+    "prefix": "Adde"
+  },
+  {
+    "regex": "^(.+?) needs a few details from you before it can run\\.$",
+    "replace": "$1 を実行するには、事前にいくつかの詳細を入力する必要があります。",
+    "prefix": ""
+  },
+  {
+    "regex": "^Started during “(.+?)”\\. Show in subagent conversation$",
+    "replace": "「$1」の実行中に開始。サブエージェントの会話に表示",
+    "prefix": "Star"
+  },
+  {
+    "regex": "^No installation command found for MCP server \"(.+?)\"\\.$",
+    "replace": "MCP サーバー「$1」のインストール コマンドが見つかりませんでした。",
+    "prefix": "No i"
+  },
+  {
+    "regex": "^Combined attachments can't exceed (.+?) per message\\.$",
+    "replace": "1 メッセージあたりの添付ファイル合計サイズは $1 以下にしてください。",
+    "prefix": "Comb"
+  },
+  {
+    "regex": "^Blocked or slow to embed\\. Open it in (.+?) instead\\.$",
+    "replace": "埋め込みがブロックされているか低速です。代わりに $1 で開いてください。",
+    "prefix": "Bloc"
+  },
+  {
+    "regex": "^Are you sure you want to delete the workspace (.+?)\\?$",
+    "replace": "ワークスペース「$1」を削除してもよろしいですか？",
+    "prefix": "Are "
+  },
+  {
+    "regex": "^Failed to relaunch (.+?)\\. Please relaunch manually\\.$",
+    "replace": "$1 を再起動できませんでした。手動で再起動してください。",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^Yes, allow downloads from (.+?) in this conversation$",
+    "replace": "はい、この会話で $1 からのダウンロードを許可します",
+    "prefix": "Yes,"
+  },
+  {
+    "regex": "^Started from “(.+?)”\\. Show in subagent conversation$",
+    "replace": "「$1」から開始。サブエージェントの会話に表示",
+    "prefix": "Star"
+  },
+  {
+    "regex": "^Conflicts with your configured Ask permission: (.+?)$",
+    "replace": "設定済みの「Ask」権限と競合しています: $1",
+    "prefix": "Conf"
+  },
+  {
+    "regex": "^Stream and control (.+?) directly in the side pane\\.$",
+    "replace": "$1 をサイドパネルで直接ストリーミング・制御できます。",
+    "prefix": "Stre"
+  },
+  {
+    "regex": "^Model unavailable, retrying \\(attempt (.+?)/(.+?)\\)$",
+    "replace": "モデルを利用できません。再試行しています（試行 $1/$2）",
+    "prefix": "Mode"
+  },
+  {
+    "regex": "^This project was created for the (.+?) automation\\.$",
+    "replace": "このプロジェクトは「$1」オートメーション用に作成されました。",
+    "prefix": "This"
+  },
+  {
+    "regex": "^(.+?) needs both permissions to use your computer\\.$",
+    "replace": "$1 がコンピュータを使用するには、両方の権限が必要です。",
+    "prefix": ""
+  },
+  {
+    "regex": "^Successfully imported project: (.+?) from AI Studio$",
+    "replace": "AI Studio からプロジェクト「$1」をインポートしました",
+    "prefix": "Succ"
+  },
+  {
+    "regex": "^Are you sure you want to delete the project (.+?)\\?$",
+    "replace": "プロジェクト「$1」を削除してもよろしいですか？",
+    "prefix": "Are "
+  },
+  {
+    "regex": "^The folder \"(.+?)\" exceeds the (.+?) upload limit\\.$",
+    "replace": "フォルダ「$1」はアップロード上限（$2）を超えています。",
+    "prefix": "The "
+  },
+  {
+    "regex": "^(.+?) needs you to sign in before it can be used\\.$",
+    "replace": "$1 を使用するにはログインが必要です。",
+    "prefix": ""
+  },
+  {
+    "regex": "^Your plan's baseline quota will refresh on (.+?)\\.$",
+    "replace": "プランの基本割り当ては $1 に更新されます。",
+    "prefix": "Your"
+  },
+  {
+    "regex": "^(.+?) is currently unable to handle this request\\.$",
+    "replace": "$1 では現在このリクエストを処理できません。",
+    "prefix": ""
+  },
+  {
+    "regex": "^Started during “(.+?)”\\. Show in main conversation$",
+    "replace": "「$1」の実行中に開始。メインの会話に表示",
+    "prefix": "Star"
+  },
+  {
+    "regex": "^An automation with the ID “(.+?)” already exists\\.$",
+    "replace": "ID「$1」のオートメーションはすでに存在します。",
+    "prefix": "An a"
+  },
+  {
+    "regex": "^Yes, and always allow '(.+?)' in this conversation$",
+    "replace": "はい、この会話で「$1」を常に許可します",
+    "prefix": "Yes,"
+  },
+  {
+    "regex": "^Requesting permission to run \\(unsandboxed\\) (.+?)$",
+    "replace": "$1 の実行権限（サンドボックス外）をリクエストしています",
+    "prefix": "Requ"
+  },
+  {
+    "regex": "^Are you sure you want to delete the hook \"(.+?)\"\\?$",
+    "replace": "フック「$1」を削除してもよろしいですか？",
+    "prefix": "Are "
+  },
+  {
+    "regex": "^GitHub token validation failed \\(status (.+?)\\)\\.$",
+    "replace": "GitHub トークンの検証に失敗しました（ステータス $1）。",
+    "prefix": "GitH"
+  },
+  {
+    "regex": "^Agent permissions preset selector, current: (.+?)$",
+    "replace": "エージェントの権限プリセット セレクタ、現在: $1",
+    "prefix": "Agen"
+  },
+  {
+    "regex": "^(.+?)… Text truncated, use headings to navigate\\.$",
+    "replace": "$1…テキストが切り詰められました。見出しを使用して移動してください。",
+    "prefix": ""
+  },
+  {
+    "regex": "^Searching older messages…, showing (.+?) of (.+?)$",
+    "replace": "古いメッセージを検索中、$2 件中 $1 件を表示",
+    "prefix": "Sear"
+  },
+  {
+    "regex": "^Runs (.+?) in (.+?) with (.+?) on this computer\\.$",
+    "replace": "このコンピューターの $2 で $3 を使用して $1 に実行します。",
+    "prefix": "Runs"
+  },
+  {
+    "regex": "^Conflicts with \"(.+?)\" \\(press Enter to replace\\)$",
+    "replace": "「$1」と競合しています（Enter キーで置き換え）",
+    "prefix": "Conf"
+  },
+  {
+    "regex": "^Cancel Questionnaire and Stop the Agent \\((.+?)\\)$",
+    "replace": "質問票をキャンセルしてエージェントを停止（$1）",
+    "prefix": "Canc"
+  },
+  {
+    "regex": "^Enable (.+?) in System Settings, or drag it in\\.$",
+    "replace": "システム設定で $1 を有効にするか、ドラッグして追加してください。",
+    "prefix": "Enab"
+  },
+  {
+    "regex": "^Started from “(.+?)”\\. Show in main conversation$",
+    "replace": "「$1」から開始。メインの会話に表示",
+    "prefix": "Star"
+  },
+  {
+    "regex": "^Checkpoint \\(Steps (.+?)–(.+?)\\) \\(Intent Only\\)$",
+    "replace": "チェックポイント（ステップ $1～$2）（意図のみ）",
+    "prefix": "Chec"
+  },
+  {
+    "regex": "^File name \"(.+?)\" cannot contain path separators$",
+    "replace": "ファイル名「$1」にパス区切り文字は使用できません",
+    "prefix": "File"
+  },
+  {
+    "regex": "^Moved queued message to position (.+?) of (.+?)$",
+    "replace": "キュー内のメッセージを $2 件中 $1 番目に移動しました",
+    "prefix": "Move"
+  },
+  {
+    "regex": "^Failed to save cloud permission settings: (.+?)$",
+    "replace": "クラウド権限設定の保存に失敗しました: $1",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^Welcome back, (.+?)\\. Where should we pick up\\?$",
+    "replace": "おかえりなさい、$1 さん。どこから再開しましょうか？",
+    "prefix": "Welc"
+  },
+  {
+    "regex": "^Couldn't delete cookies for (.+?)\\. Try again\\.$",
+    "replace": "$1 の Cookie を削除できませんでした。もう一度お試しください。",
+    "prefix": "Coul"
+  },
+  {
+    "regex": "^Open Voice transcript, (.+?)\\. Summarizing call$",
+    "replace": "音声文字起こしを開く、$1。通話を要約中",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^Loading older messages…, showing (.+?) of (.+?)$",
+    "replace": "古いメッセージを読み込み中、$2 件中 $1 件を表示",
+    "prefix": "Load"
+  },
+  {
+    "regex": "^Yes, save rule for '(.+?)' in this conversation$",
+    "replace": "はい、この会話で「$1」のルールを保存します",
+    "prefix": "Yes,"
+  },
+  {
+    "regex": "^Could not apply the selected permissions: (.+?)$",
+    "replace": "選択した権限を適用できませんでした: $1",
+    "prefix": "Coul"
+  },
+  {
+    "regex": "^Open Live transcript, (.+?)\\. Summarizing call$",
+    "replace": "Live 文字起こしを開く、$1。通話を要約中",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^Controls permissions for (.+?) conversations\\.$",
+    "replace": "$1 の会話の権限を制御します。",
+    "prefix": "Cont"
+  },
+  {
+    "regex": "^No more older messages, showing (.+?) of (.+?)$",
+    "replace": "これ以上古いメッセージはありません、$2 件中 $1 件を表示",
+    "prefix": "No m"
+  },
+  {
+    "regex": "^Where the agent runs, current: (.+?) \\((.+?)\\)$",
+    "replace": "エージェントの実行場所、現在: $1（$2）",
+    "prefix": "Wher"
+  },
+  {
+    "regex": "^Update Antigravity on (.+?) to continue here\\.$",
+    "replace": "ここで続行するには、$1 の Antigravity をアップデートしてください。",
+    "prefix": "Upda"
+  },
+  {
+    "regex": "^Sorry, this account is ineligible to use (.+?)$",
+    "replace": "このアカウントは $1 の利用対象外です",
+    "prefix": "Sorr"
+  },
+  {
+    "regex": "^(.+?)’s server IP address could not be found\\.$",
+    "replace": "$1 のサーバーの IP アドレスが見つかりませんでした。",
+    "prefix": ""
+  },
+  {
+    "regex": "^Sort and filter conversations \\((.+?) active\\)$",
+    "replace": "会話の並べ替えとフィルタ（$1 件適用中）",
+    "prefix": "Sort"
+  },
+  {
+    "regex": "^This will permanently delete (.+?) within it\\.$",
+    "replace": "これにより内部の $1 が完全に削除されます。",
+    "prefix": "This"
+  },
+  {
+    "regex": "^Use (.+?) on its own to open the feedback form$",
+    "replace": "フィードバック フォームを開くには、$1 を単独で使用してください",
+    "prefix": "Use "
+  },
+  {
+    "regex": "^Open image preview (.+?) of (.+?), (.+?) more$",
+    "replace": "画像プレビュー（$2 件中 $1 件目）を開く、他 $3 件",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^Open video preview (.+?) of (.+?), (.+?) more$",
+    "replace": "動画プレビュー（$2 件中 $1 件目）を開く、他 $3 件",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^You have (.+?) — use it now to restore 100%\\.$",
+    "replace": "$1 を保有しています — 今すぐ使用して 100% に復元できます。",
+    "prefix": "You "
+  },
+  {
+    "regex": "^Changes take effect after relaunching (.+?)\\.$",
+    "replace": "変更は $1 の再起動後に有効になります。",
+    "prefix": "Chan"
+  },
+  {
+    "regex": "^View archived in the sidebar \\((.+?) menu\\)\\.$",
+    "replace": "アーカイブ済みの会話はサイドバー（$1 メニュー）から表示できます。",
+    "prefix": "View"
+  },
+  {
+    "regex": "^Agent: (.+?)\\. Change it in the model menu\\.$",
+    "replace": "エージェント: $1。モデル メニューで変更できます。",
+    "prefix": "Agen"
+  },
+  {
+    "regex": "^Yes, allow downloads from (.+?) for this run$",
+    "replace": "はい、この実行中は $1 からのダウンロードを許可します",
+    "prefix": "Yes,"
+  },
+  {
+    "regex": "^Add (.+?) in System Settings and enable it\\.$",
+    "replace": "システム設定で $1 を追加して有効にしてください。",
+    "prefix": "Add "
+  },
+  {
+    "regex": "^\"(.+?)\" exceeds the (.+?) MB file size limit$",
+    "replace": "「$1」はファイルサイズ上限（$2 MB）を超えています",
+    "prefix": ""
+  },
+  {
+    "regex": "^Requesting permission to download from (.+?)$",
+    "replace": "$1 からのダウンロード権限をリクエストしています",
+    "prefix": "Requ"
+  },
+  {
+    "regex": "^Finish signing in to (.+?) in your browser\\.$",
+    "replace": "ブラウザで $1 へのログインを完了してください。",
+    "prefix": "Fini"
+  },
+  {
+    "regex": "^Open (.+?) to review and allow this action\\.$",
+    "replace": "$1 を開いて、このアクションを確認し許可してください。",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^(.+?) runs an older version of Antigravity\\.$",
+    "replace": "$1 では古いバージョンの Antigravity が実行されています。",
+    "prefix": ""
+  },
+  {
+    "regex": "^An automation with ID (.+?) already exists\\.$",
+    "replace": "ID $1 のオートメーションはすでに存在します。",
+    "prefix": "An a"
+  },
+  {
+    "regex": "^Microphone access for (.+?) wasn't allowed\\.$",
+    "replace": "$1 でのマイクへのアクセスは許可されませんでした。",
+    "prefix": "Micr"
+  },
+  {
+    "regex": "^Your quota for this model resets at (.+?)\\.$",
+    "replace": "このモデルの割り当ては $1 にリセットされます。",
+    "prefix": "Your"
+  },
+  {
+    "regex": "^Load older messages, showing (.+?) of (.+?)$",
+    "replace": "古いメッセージを読み込む、$2 件中 $1 件を表示",
+    "prefix": "Load"
+  },
+  {
+    "regex": "^Your quota for this model resets on (.+?)\\.$",
+    "replace": "このモデルの割り当ては $1 にリセットされます。",
+    "prefix": "Your"
+  },
+  {
+    "regex": "^The preview did not respond on port (.+?)\\.$",
+    "replace": "ポート $1 でプレビューが応答しませんでした。",
+    "prefix": "The "
+  },
+  {
+    "regex": "^Change (.+?) model, currently (.+?)\\. (.+?)$",
+    "replace": "$1 モデルを変更（現在: $2）。$3",
+    "prefix": "Chan"
+  },
+  {
+    "regex": "^MCP server \"(.+?)\" not found in the store\\.$",
+    "replace": "ストアに MCP サーバー「$1」が見つかりませんでした。",
+    "prefix": "MCP "
+  },
+  {
+    "regex": "^Timed out fetching the (.+?) link's title\\.$",
+    "replace": "$1 リンクのタイトルの取得がタイムアウトしました。",
+    "prefix": "Time"
+  },
+  {
+    "regex": "^Relaunch (.+?) to apply Screen Recording\\.$",
+    "replace": "「画面収録」を適用するには、$1 を再起動してください。",
+    "prefix": "Rela"
+  },
+  {
+    "regex": "^File name must be at most (.+?) characters$",
+    "replace": "ファイル名は $1 文字以内にしてください",
+    "prefix": "File"
+  },
+  {
+    "regex": "^(.+?) On empty prompt, sends next in queue$",
+    "replace": "$1 プロンプトが空の場合、キューの次を送信します",
+    "prefix": ""
+  },
+  {
+    "regex": "^The app needs (.+?) to use your computer\\.$",
+    "replace": "アプリがコンピュータを使用するには、「$1」が必要です。",
+    "prefix": "The "
+  },
+  {
+    "regex": "^This file exceeds the (.+?) upload limit\\.$",
+    "replace": "このファイルはアップロード上限（$1）を超えています。",
+    "prefix": "This"
+  },
+  {
+    "regex": "^(.+?) could not find the requested page\\.$",
+    "replace": "$1 でリクエストされたページが見つかりませんでした。",
+    "prefix": ""
+  },
+  {
+    "regex": "^(.+?) · This computer · Same conversation$",
+    "replace": "$1 · このパソコン · 同じ会話",
+    "prefix": ""
+  },
+  {
+    "regex": "^Retrying transcription \\(attempt (.+?)\\)…$",
+    "replace": "文字起こしを再試行中（試行 $1）…",
+    "prefix": "Retr"
+  },
+  {
+    "regex": "^No audio from (.+?)\\. Switch microphone\\.$",
+    "replace": "$1 から音声がありません。マイクを切り替えてください。",
+    "prefix": "No a"
+  },
+  {
+    "regex": "^Please fill in all required fields: (.+?)$",
+    "replace": "必須フィールドをすべて入力してください: $1",
+    "prefix": "Plea"
+  },
+  {
+    "regex": "^Couldn't load plugin configuration: (.+?)$",
+    "replace": "プラグインの設定を読み込めませんでした: $1",
+    "prefix": "Coul"
+  },
+  {
+    "regex": "^Failed to save project permissions: (.+?)$",
+    "replace": "プロジェクトの権限を保存できませんでした: $1",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^Failed to resolve folder: (.+?) \\((.+?)\\)$",
+    "replace": "フォルダを解決できませんでした: $1（$2）",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^No hosts in (.+?) yet\\. Type one above\\.$",
+    "replace": "$1 にホストがありません。上の入力欄に入力してください。",
+    "prefix": "No h"
+  },
+  {
+    "regex": "^Open video preview (.+?) of (.+?), (.+?)$",
+    "replace": "動画プレビュー「$3」（$2 件中 $1 件目）を開く",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^MCP server (.+?) requires authentication$",
+    "replace": "MCP サーバー $1 では認証が必要です",
+    "prefix": "MCP "
+  },
+  {
+    "regex": "^Open image preview (.+?) of (.+?), (.+?)$",
+    "replace": "画像プレビュー「$3」（$2 件中 $1 件目）を開く",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^Select project, current: (.+?) \\((.+?)\\)$",
+    "replace": "プロジェクトを選択、現在: $1（$2）",
+    "prefix": "Sele"
+  },
+  {
+    "regex": "^How do you want to use the (.+?) Agent\\?$",
+    "replace": "$1 エージェントをどのように使用しますか？",
+    "prefix": "How "
+  },
+  {
+    "regex": "^The certificate was rejected \\((.+?)\\)\\.$",
+    "replace": "証明書が拒否されました（$1）。",
+    "prefix": "The "
+  },
+  {
+    "regex": "^Final result screenshot of (.+?) — (.+?)$",
+    "replace": "$1 — $2 の最終結果スクリーンショット",
+    "prefix": "Fina"
+  },
+  {
+    "regex": "^Redeemed (.+?)! (.+?) are back to 100%\\.$",
+    "replace": "$1 を使用しました。$2 が 100% に戻りました。",
+    "prefix": "Rede"
+  },
+  {
+    "regex": "^Install folder \"(.+?)\" is already in use$",
+    "replace": "インストール フォルダ「$1」はすでに使用されています",
+    "prefix": "Inst"
+  },
+  {
+    "regex": "^(.+?) needs (.+?) to use your computer\\.$",
+    "replace": "$1 がコンピュータを使用するには、「$2」が必要です。",
+    "prefix": ""
+  },
+  {
+    "regex": "^Runs (.+?) with (.+?) on this computer\\.$",
+    "replace": "このコンピューターで $2 を使用して $1 に実行します。",
+    "prefix": "Runs"
+  },
+  {
+    "regex": "^\"(.+?)\" is corrupted or not a valid file$",
+    "replace": "「$1」は破損しているか、有効なファイルではありません",
+    "prefix": ""
+  },
+  {
+    "regex": "^Document file size exceeds (.+?)MB limit$",
+    "replace": "ドキュメント ファイルのサイズが上限（$1 MB）を超えています",
+    "prefix": "Docu"
+  },
+  {
+    "regex": "^Redeemed (.+?)! (.+?) is back to 100%\\.$",
+    "replace": "$1 を使用しました。$2 が 100% に戻りました。",
+    "prefix": "Rede"
+  },
+  {
+    "regex": "^Hey (.+?), what should we build today\\?$",
+    "replace": "こんにちは、$1 さん。今日は何を作りましょうか？",
+    "prefix": "Hey "
+  },
+  {
+    "regex": "^Are you sure you want to delete (.+?)\\?$",
+    "replace": "$1 を削除してもよろしいですか？",
+    "prefix": "Are "
+  },
+  {
+    "regex": "^Further action is required to use (.+?)$",
+    "replace": "$1 を使用するには、追加の手続きが必要です",
+    "prefix": "Furt"
+  },
+  {
+    "regex": "^Expand final result screenshot of (.+?)$",
+    "replace": "$1 の最終結果スクリーンショットを拡大",
+    "prefix": "Expa"
+  },
+  {
+    "regex": "^Not referenced by any feature \\((.+?)\\)$",
+    "replace": "どの機能からも参照されていないフラグ（$1）",
+    "prefix": "Not "
+  },
+  {
+    "regex": "^\"(.+?)\" must be a valid UTF-8 text file$",
+    "replace": "「$1」は有効な UTF-8 テキストファイルである必要があります",
+    "prefix": ""
+  },
+  {
+    "regex": "^(.+?) wants to connect to a serial port$",
+    "replace": "$1 がシリアル ポートへの接続を要求しています",
+    "prefix": ""
+  },
+  {
+    "regex": "^Your quota for (.+?) has been reached\\.$",
+    "replace": "$1 の割り当てに達しました。",
+    "prefix": "Your"
+  },
+  {
+    "regex": "^Checkpoint #(.+?) \\(Steps (.+?)–(.+?)\\)$",
+    "replace": "チェックポイント #$1（ステップ $2～$3）",
+    "prefix": "Chec"
+  },
+  {
+    "regex": "^Couldn't fetch the (.+?) link's title\\.$",
+    "replace": "$1 リンクのタイトルを取得できませんでした。",
+    "prefix": "Coul"
+  },
+  {
+    "regex": "^Failed to start sign-in to (.+?): (.+?)$",
+    "replace": "$1 へのログインを開始できませんでした: $2",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^(.+?)px horizontally,(.+?)px vertically$",
+    "replace": "水平方向に $1 px、垂直方向に $2 px",
+    "prefix": ""
+  },
+  {
+    "regex": "^Connect your account to browse (.+?)\\.$",
+    "replace": "$1 を参照するには、アカウントを接続してください。",
+    "prefix": "Conn"
+  },
+  {
+    "regex": "^(.+?) wants to connect to a HID device$",
+    "replace": "$1 が HID デバイスへの接続を要求しています",
+    "prefix": ""
+  },
+  {
+    "regex": "^Your quota for (.+?) resets at (.+?)\\.$",
+    "replace": "$1 の割り当ては $2 にリセットされます。",
+    "prefix": "Your"
+  },
+  {
+    "regex": "^Plugins environment: (.+?) \\(Offline\\)$",
+    "replace": "プラグイン環境: $1（オフライン）",
+    "prefix": "Plug"
+  },
+  {
+    "regex": "^Couldn't make (.+?) the default: (.+?)$",
+    "replace": "$1 をデフォルトに設定できませんでした: $2",
+    "prefix": "Coul"
+  },
+  {
+    "regex": "^Failed to save project settings: (.+?)$",
+    "replace": "プロジェクトの設定を保存できませんでした: $1",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^Could not attach folder \"(.+?)\": (.+?)$",
+    "replace": "フォルダ「$1」を添付できませんでした: $2",
+    "prefix": "Coul"
+  },
+  {
+    "regex": "^Couldn't load saved credentials: (.+?)$",
+    "replace": "保存済みの認証情報を読み込めませんでした: $1",
+    "prefix": "Coul"
+  },
+  {
+    "regex": "^No cookies found for (.+?) in Chrome\\.$",
+    "replace": "Chrome で $1 の Cookie が見つかりませんでした。",
+    "prefix": "No c"
+  },
+  {
+    "regex": "^Always open (.+?) links without asking$",
+    "replace": "$1 リンクを常に確認なしで開く",
+    "prefix": "Alwa"
+  },
+  {
+    "regex": "^Your quota for (.+?) resets on (.+?)\\.$",
+    "replace": "$1 の割り当ては $2 にリセットされます。",
+    "prefix": "Your"
+  },
+  {
+    "regex": "^Total media size exceeds (.+?)MB limit$",
+    "replace": "メディアの合計サイズが上限（$1 MB）を超えています",
+    "prefix": "Tota"
+  },
+  {
+    "regex": "^(.+?) wants to connect to a USB device$",
+    "replace": "$1 が USB デバイスへの接続を要求しています",
+    "prefix": ""
+  },
+  {
+    "regex": "^Agent permissions preset: (.+?), (.+?)$",
+    "replace": "エージェントの権限プリセット: $1、$2",
+    "prefix": "Agen"
+  },
+  {
+    "regex": "^Good to see you, (.+?)\\. What's next\\?$",
+    "replace": "$1 さん、お会いできてうれしいです。次は何をしましょうか？",
+    "prefix": "Good"
+  },
+  {
+    "regex": "^Yes, always allow downloads from (.+?)$",
+    "replace": "はい、$1 からのダウンロードを常に許可します",
+    "prefix": "Yes,"
+  },
+  {
+    "regex": "^Runs (.+?) in (.+?) on this computer\\.$",
+    "replace": "このコンピューターの $2 で $1 に実行します。",
+    "prefix": "Runs"
+  },
+  {
+    "regex": "^Open image (.+?) of (.+?), (.+?) more$",
+    "replace": "画像 $1 / $2 を開く（他 $3 件）",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^Search for \"(.+?)\" in the Marketplace$",
+    "replace": "マーケットプレイスで「$1」を検索",
+    "prefix": "Sear"
+  },
+  {
+    "regex": "^Requesting permission to access (.+?)$",
+    "replace": "$1 へのアクセス権限をリクエストしています",
+    "prefix": "Requ"
+  },
+  {
+    "regex": "^Audio file size exceeds (.+?)MB limit$",
+    "replace": "音声ファイルのサイズが上限（$1 MB）を超えています",
+    "prefix": "Audi"
+  },
+  {
+    "regex": "^(.+?)\\. Starting in local workspace\\.$",
+    "replace": "$1。ローカル ワークスペースで開始します。",
+    "prefix": ""
+  },
+  {
+    "regex": "^Unsupported image content type: (.+?)$",
+    "replace": "サポートされていない画像のコンテンツ タイプ: $1",
+    "prefix": "Unsu"
+  },
+  {
+    "regex": "^Error signing in to MCP server: (.+?)$",
+    "replace": "MCP サーバーへのログイン エラー: $1",
+    "prefix": "Erro"
+  },
+  {
+    "regex": "^Yes, allow (.+?) in this conversation$",
+    "replace": "はい、この会話で $1 を許可します",
+    "prefix": "Yes,"
+  },
+  {
+    "regex": "^Back to modes, choose model for (.+?)$",
+    "replace": "モード一覧に戻る（$1 のモデルを選択）",
+    "prefix": "Back"
+  },
+  {
+    "regex": "^Couldn't start the coordinator: (.+?)$",
+    "replace": "コーディネーターを開始できませんでした: $1",
+    "prefix": "Coul"
+  },
+  {
+    "regex": "^Open video (.+?) of (.+?), (.+?) more$",
+    "replace": "動画 $1 / $2 を開く（他 $3 件）",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^Connected \"(.+?)\"\\. Please continue\\.$",
+    "replace": "「$1」に接続しました。続けてください。",
+    "prefix": "Conn"
+  },
+  {
+    "regex": "^Model unavailable, retrying in (.+?)s$",
+    "replace": "モデルを利用できません。$1 秒後に再試行します",
+    "prefix": "Mode"
+  },
+  {
+    "regex": "^Could not clear site data for (.+?)\\.$",
+    "replace": "$1 のサイトデータを削除できませんでした。",
+    "prefix": "Coul"
+  },
+  {
+    "regex": "^Error disconnecting MCP server: (.+?)$",
+    "replace": "MCP サーバーの接続解除エラー: $1",
+    "prefix": "Erro"
+  },
+  {
+    "regex": "^Could not import cookies for (.+?)\\.$",
+    "replace": "$1 の Cookie をインポートできませんでした。",
+    "prefix": "Coul"
+  },
+  {
+    "regex": "^Using browser · Thinking \\((.+?)s\\)…$",
+    "replace": "ブラウザを使用中 · 思考中（$1 秒）…",
+    "prefix": "Usin"
+  },
+  {
+    "regex": "^Saved Gemini API key ending in (.+?)$",
+    "replace": "保存済みの Gemini API キー（末尾: $1）",
+    "prefix": "Save"
+  },
+  {
+    "regex": "^(.+?) blocked by organization policy$",
+    "replace": "$1 は組織のポリシーによりブロックされています",
+    "prefix": ""
+  },
+  {
+    "regex": "^Text file size exceeds (.+?)MB limit$",
+    "replace": "テキスト ファイルのサイズが上限（$1 MB）を超えています",
+    "prefix": "Text"
+  },
+  {
+    "regex": "^Import cookies from Chrome \\((.+?)\\)$",
+    "replace": "Chrome から Cookie をインポート（$1）",
+    "prefix": "Impo"
+  },
+  {
+    "regex": "^Make (.+?) the default (.+?) account$",
+    "replace": "$1 をデフォルトの $2 アカウントに設定",
+    "prefix": "Make"
+  },
+  {
+    "regex": "^Requesting permission to write (.+?)$",
+    "replace": "$1 への書き込み権限をリクエストしています",
+    "prefix": "Requ"
+  },
+  {
+    "regex": "^Open Voice transcript, (.+?)\\. (.+?)$",
+    "replace": "音声文字起こしを開く、$1。$2",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^Runs a command in (.+?), always on\\.$",
+    "replace": "$1 でコマンドを実行（常時オン）。",
+    "prefix": "Runs"
+  },
+  {
+    "regex": "^Where the agent runs, current: (.+?)$",
+    "replace": "エージェントの実行場所、現在: $1",
+    "prefix": "Wher"
+  },
+  {
+    "regex": "^Worktree from (.+?), and reuse (.+?)$",
+    "replace": "$1 からワークツリーを作成し、$2 を再利用します",
+    "prefix": "Work"
+  },
+  {
+    "regex": "^Move this conversation to \"(.+?)\"\\?$",
+    "replace": "この会話を「$1」に移動しますか？",
+    "prefix": "Move"
+  },
+  {
+    "regex": "^Error refreshing MCP servers: (.+?)$",
+    "replace": "MCP サーバーの更新エラー: $1",
+    "prefix": "Erro"
+  },
+  {
+    "regex": "^Requires manual confirmation: (.+?)$",
+    "replace": "手動での確認が必要です: $1",
+    "prefix": "Requ"
+  },
+  {
+    "regex": "^Open Live transcript, (.+?)\\. (.+?)$",
+    "replace": "Live 文字起こしを開く、$1。$2",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^“(.+?)” isn’t a valid folder name\\.$",
+    "replace": "「$1」は有効なフォルダ名ではありません。",
+    "prefix": ""
+  },
+  {
+    "regex": "^Requesting permission to read (.+?)$",
+    "replace": "$1 の読み取り権限をリクエストしています",
+    "prefix": "Requ"
+  },
+  {
+    "regex": "^Zip file size exceeds (.+?)MB limit$",
+    "replace": "ZIP ファイルのサイズが上限（$1 MB）を超えています",
+    "prefix": "Zip "
+  },
+  {
+    "regex": "^Account this MCP server uses: (.+?)$",
+    "replace": "この MCP サーバーが使用するアカウント: $1",
+    "prefix": "Acco"
+  },
+  {
+    "regex": "^PDF file size exceeds (.+?)MB limit$",
+    "replace": "PDF ファイルのサイズが上限（$1 MB）を超えています",
+    "prefix": "PDF "
+  },
+  {
+    "regex": "^Change (.+?) model, currently (.+?)$",
+    "replace": "$1 モデルを変更（現在: $2）",
+    "prefix": "Chan"
+  },
+  {
+    "regex": "^Replace environment variable: (.+?)$",
+    "replace": "環境変数を置き換え: $1",
+    "prefix": "Repl"
+  },
+  {
+    "regex": "^Image fetch failed \\(status (.+?)\\)$",
+    "replace": "画像の取得に失敗しました（ステータス $1）",
+    "prefix": "Imag"
+  },
+  {
+    "regex": "^Yes, save rule for '(.+?)' globally$",
+    "replace": "はい、「$1」のルールをグローバルに保存します",
+    "prefix": "Yes,"
+  },
+  {
+    "regex": "^The (.+?) workspace is not running$",
+    "replace": "$1 ワークスペースは実行されていません",
+    "prefix": "The "
+  },
+  {
+    "regex": "^Folder is nested deeper than (.+?)$",
+    "replace": "フォルダのネストが $1 階層を超えています",
+    "prefix": "Fold"
+  },
+  {
+    "regex": "^Failed to unarchive project: (.+?)$",
+    "replace": "プロジェクトのアーカイブを解除できませんでした: $1",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^Server \"(.+?)\" not found in config$",
+    "replace": "設定にサーバー「$1」が見つかりません",
+    "prefix": "Serv"
+  },
+  {
+    "regex": "^Requesting permission to run (.+?)$",
+    "replace": "$1 の実行権限をリクエストしています",
+    "prefix": "Requ"
+  },
+  {
+    "regex": "^Error installing MCP server: (.+?)$",
+    "replace": "MCP サーバーのインストール エラー: $1",
+    "prefix": "Erro"
+  },
+  {
+    "regex": "^Could not load the app view: (.+?)$",
+    "replace": "アプリ ビューを読み込めませんでした: $1",
+    "prefix": "Coul"
+  },
+  {
+    "regex": "^No handlers configured for (.+?)\\.$",
+    "replace": "「$1」にはハンドラが設定されていません。",
+    "prefix": "No h"
+  },
+  {
+    "regex": "^Error restarting MCP server: (.+?)$",
+    "replace": "MCP サーバーの再起動エラー: $1",
+    "prefix": "Erro"
+  },
+  {
+    "regex": "^Failed to delete recordings: (.+?)$",
+    "replace": "録音を削除できませんでした: $1",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^Skip \\((.+?)\\), Skip All \\((.+?)\\)$",
+    "replace": "スキップ（$1）、すべてスキップ（$2）",
+    "prefix": "Skip"
+  },
+  {
+    "regex": "^Requesting permission to use (.+?)$",
+    "replace": "$1 の使用権限をリクエストしています",
+    "prefix": "Requ"
+  },
+  {
+    "regex": "^Save rule to always allow (.+?)\\?$",
+    "replace": "$1 を常に許可するルールを保存しますか？",
+    "prefix": "Save"
+  },
+  {
+    "regex": "^Failed to create workspace: (.+?)$",
+    "replace": "ワークスペースを作成できませんでした: $1",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^(.+?) Pick a model to change it\\.$",
+    "replace": "$1変更するにはモデルを選択してください。",
+    "prefix": ""
+  },
+  {
+    "regex": "^Open image preview (.+?) of (.+?)$",
+    "replace": "画像プレビュー（$2 件中 $1 件目）を開く",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^Retry loading (.+?) configuration$",
+    "replace": "$1 の設定の読み込みを再試行",
+    "prefix": "Retr"
+  },
+  {
+    "regex": "^Failed to send interaction: (.+?)$",
+    "replace": "インタラクションの送信に失敗しました: $1",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^Open URL in system browser: (.+?)$",
+    "replace": "システム ブラウザで URL を開く: $1",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^Error submitting auth code: (.+?)$",
+    "replace": "認証コードの送信エラー: $1",
+    "prefix": "Erro"
+  },
+  {
+    "regex": "^Checkpoint #(.+?) \\(Intent Only\\)$",
+    "replace": "チェックポイント #$1（意図のみ）",
+    "prefix": "Chec"
+  },
+  {
+    "regex": "^Failed to select workspace: (.+?)$",
+    "replace": "ワークスペースを選択できませんでした: $1",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^No matching languages for \"(.+?)\"$",
+    "replace": "「$1」に一致する言語はありません",
+    "prefix": "No m"
+  },
+  {
+    "regex": "^Couldn't remove (.+?) from Recent$",
+    "replace": "$1 を最近使った項目から削除できませんでした",
+    "prefix": "Coul"
+  },
+  {
+    "regex": "^Failed to delete workspace: (.+?)$",
+    "replace": "ワークスペースを削除できませんでした: $1",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^(.+?)% of the context window used$",
+    "replace": "コンテキスト ウィンドウの $1% を使用済み",
+    "prefix": ""
+  },
+  {
+    "regex": "^Allow the (.+?) plugin to (.+?)\\?$",
+    "replace": "$1 プラグインに「$2」を許可しますか？",
+    "prefix": "Allo"
+  },
+  {
+    "regex": "^Open video preview (.+?) of (.+?)$",
+    "replace": "動画プレビュー（$2 件中 $1 件目）を開く",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^Couldn't connect to (.+?)\\. (.+?)$",
+    "replace": "$1 に接続できませんでした。$2",
+    "prefix": "Coul"
+  },
+  {
+    "regex": "^(.+?), review project invitations$",
+    "replace": "$1、プロジェクトの招待を確認",
+    "prefix": ""
+  },
+  {
+    "regex": "^Added \"(.+?)\"\\. Please continue\\.$",
+    "replace": "「$1」を追加しました。続けてください。",
+    "prefix": "Adde"
+  },
+  {
+    "regex": "^Failed to write MCP config: (.+?)$",
+    "replace": "MCP 設定を書き込めませんでした: $1",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^Failed to load MCP servers: (.+?)$",
+    "replace": "MCP サーバーを読み込めませんでした: $1",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^Conflict: also assigned to (.+?)$",
+    "replace": "競合: $1 にも割り当てられています",
+    "prefix": "Conf"
+  },
+  {
+    "regex": "^Nothing is running on port (.+?)$",
+    "replace": "ポート $1 で何も実行されていません",
+    "prefix": "Noth"
+  },
+  {
+    "regex": "^A file already exists at (.+?)\\.$",
+    "replace": "「$1」にはすでにファイルが存在します。",
+    "prefix": "A fi"
+  },
+  {
+    "regex": "^File name \"(.+?)\" is not allowed$",
+    "replace": "ファイル名「$1」は許可されていません",
+    "prefix": "File"
+  },
+  {
+    "regex": "^Open image (.+?) of (.+?), (.+?)$",
+    "replace": "画像 $1 / $2 を開く（$3）",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^Conflicts with \"(.+?)\" \\((.+?)\\)$",
+    "replace": "「$1」（$2）と競合しています",
+    "prefix": "Conf"
+  },
+  {
+    "regex": "^Live preview unavailable · (.+?)$",
+    "replace": "ライブプレビューを利用できません · $1",
+    "prefix": "Live"
+  },
+  {
+    "regex": "^Failed to load trajectory: (.+?)$",
+    "replace": "トラジェクトリを読み込めませんでした: $1",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^(.+?) took too long to respond\\.$",
+    "replace": "$1 からの応答時間が長すぎます。",
+    "prefix": ""
+  },
+  {
+    "regex": "^No MCP servers found for \"(.+?)\"$",
+    "replace": "「$1」に一致する MCP サーバーが見つかりません",
+    "prefix": "No M"
+  },
+  {
+    "regex": "^Checkpoint \\(Steps (.+?)–(.+?)\\)$",
+    "replace": "チェックポイント（ステップ $1～$2）",
+    "prefix": "Chec"
+  },
+  {
+    "regex": "^⚠️ Failed to render LaTeX: (.+?)$",
+    "replace": "⚠️ LaTeX をレンダリングできませんでした: $1",
+    "prefix": "⚠️ F"
+  },
+  {
+    "regex": "^Couldn't disconnect (.+?): (.+?)$",
+    "replace": "$1 の接続を解除できませんでした: $2",
+    "prefix": "Coul"
+  },
+  {
+    "regex": "^(.+?) is now the default account$",
+    "replace": "$1 がデフォルト アカウントになりました",
+    "prefix": ""
+  },
+  {
+    "regex": "^Showing (.+?) of (.+?) instances$",
+    "replace": "$2 件中 $1 件のインスタンスを表示しています",
+    "prefix": "Show"
+  },
+  {
+    "regex": "^Final result screenshot of (.+?)$",
+    "replace": "$1 の最終結果スクリーンショット",
+    "prefix": "Fina"
+  },
+  {
+    "regex": "^Using browser · (.+?) \\((.+?)s\\)$",
+    "replace": "ブラウザを使用中 · $1（$2 秒）",
+    "prefix": "Usin"
+  },
+  {
+    "regex": "^Error toggling MCP server: (.+?)$",
+    "replace": "MCP サーバーの切り替えエラー: $1",
+    "prefix": "Erro"
+  },
+  {
+    "regex": "^Error deleting MCP server: (.+?)$",
+    "replace": "MCP サーバーの削除エラー: $1",
+    "prefix": "Erro"
+  },
+  {
+    "regex": "^Failed to create worktree: (.+?)$",
+    "replace": "ワークツリーを作成できませんでした: $1",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^No audio from (.+?)\\. Switch mic$",
+    "replace": "$1 から音声がありません。マイクを切り替え",
+    "prefix": "No a"
+  },
+  {
+    "regex": "^Folder has more than (.+?) files$",
+    "replace": "フォルダ内のファイル数が $1 を超えています",
+    "prefix": "Fold"
+  },
+  {
+    "regex": "^Open video (.+?) of (.+?), (.+?)$",
+    "replace": "動画 $1 / $2 を開く（$3）",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^Agent can run (.+?) at ref (.+?)$",
+    "replace": "エージェントは ref $2 で $1 を実行可能",
+    "prefix": "Agen"
+  },
+  {
+    "regex": "^Failed to delete project: (.+?)$",
+    "replace": "プロジェクトを削除できませんでした: $1",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^@(.+?) is currently unavailable$",
+    "replace": "@$1 は現在利用できません",
+    "prefix": ""
+  },
+  {
+    "regex": "^Workflow confirmation \\((.+?)\\)$",
+    "replace": "ワークフローの確認（$1）",
+    "prefix": "Work"
+  },
+  {
+    "regex": "^Failed to create project: (.+?)$",
+    "replace": "プロジェクトを作成できませんでした: $1",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^Show in Sidebar \\((.+?)/(.+?)\\)$",
+    "replace": "サイドバーに表示（$1/$2）",
+    "prefix": "Show"
+  },
+  {
+    "regex": "^Managed by the (.+?) automation$",
+    "replace": "自動化「$1」によって管理",
+    "prefix": "Mana"
+  },
+  {
+    "regex": "^(.+?), review agent invitations$",
+    "replace": "$1、エージェントの招待を確認",
+    "prefix": ""
+  },
+  {
+    "regex": "^Couldn't switch accounts: (.+?)$",
+    "replace": "アカウントを切り替えられませんでした: $1",
+    "prefix": "Coul"
+  },
+  {
+    "regex": "^Retry loading sign-in for (.+?)$",
+    "replace": "「$1」のログインの読み込みを再試行",
+    "prefix": "Retr"
+  },
+  {
+    "regex": "^Configure (.+?), values missing$",
+    "replace": "$1 を構成、値が未入力",
+    "prefix": "Conf"
+  },
+  {
+    "regex": "^File size exceeds (.+?)MB limit$",
+    "replace": "ファイル サイズが上限（$1 MB）を超えています",
+    "prefix": "File"
+  },
+  {
+    "regex": "^Failed to turn off (.+?): (.+?)$",
+    "replace": "$1 をオフにできませんでした: $2",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^Edit side question title: (.+?)$",
+    "replace": "サイド質問のタイトルを編集: $1",
+    "prefix": "Edit"
+  },
+  {
+    "regex": "^Failed to load instances: (.+?)$",
+    "replace": "インスタンスを読み込めませんでした: $1",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^Add environment variable: (.+?)$",
+    "replace": "環境変数を追加: $1",
+    "prefix": "Add "
+  },
+  {
+    "regex": "^Remove shortcut (.+?) for (.+?)$",
+    "replace": "$2 のショートカット $1 を削除",
+    "prefix": "Remo"
+  },
+  {
+    "regex": "^Failed to turn on (.+?): (.+?)$",
+    "replace": "$1 をオンにできませんでした: $2",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^Open Subagent: (.+?) \\((.+?)\\)$",
+    "replace": "サブエージェントを開く: $1（$2）",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^From workflow: (.+?) \\((.+?)\\)$",
+    "replace": "ワークフローから: $1（$2）",
+    "prefix": "From"
+  },
+  {
+    "regex": "^Sign in from the (.+?) panel\\.$",
+    "replace": "$1 パネルからログインしてください。",
+    "prefix": "Sign"
+  },
+  {
+    "regex": "^Found (.+?) on this computer\\.$",
+    "replace": "このコンピューターで $1 が見つかりました。",
+    "prefix": "Foun"
+  },
+  {
+    "regex": "^Failed to save settings: (.+?)$",
+    "replace": "設定を保存できませんでした: $1",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^No plugins found for \"(.+?)\"\\.$",
+    "replace": "「$1」に一致するプラグインが見つかりませんでした。",
+    "prefix": "No p"
+  },
+  {
+    "regex": "^Secret for a new (.+?) account$",
+    "replace": "新しい $1 アカウントのシークレット",
+    "prefix": "Secr"
+  },
+  {
+    "regex": "^Couldn't load (.+?) link title$",
+    "replace": "$1 リンクのタイトルを読み込めませんでした",
+    "prefix": "Coul"
+  },
+  {
+    "regex": "^Workflow permission \\((.+?)\\):$",
+    "replace": "ワークフローの許可（$1）:",
+    "prefix": "Work"
+  },
+  {
+    "regex": "^No automations match “(.+?)”\\.$",
+    "replace": "「$1」に一致する自動化はありません。",
+    "prefix": "No a"
+  },
+  {
+    "regex": "^Failed to create (.+?) project$",
+    "replace": "$1 プロジェクトを作成できませんでした",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^Invalid embed: (.+?) \\((.+?)\\)$",
+    "replace": "無効な埋め込み: $1（$2）",
+    "prefix": "Inva"
+  },
+  {
+    "regex": "^Filter skills and rules: (.+?)$",
+    "replace": "スキルとルールをフィルタ: $1",
+    "prefix": "Filt"
+  },
+  {
+    "regex": "^Failed to send response: (.+?)$",
+    "replace": "回答の送信に失敗しました: $1",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^Select project, current: (.+?)$",
+    "replace": "プロジェクトを選択、現在: $1",
+    "prefix": "Sele"
+  },
+  {
+    "regex": "^Target preview: (.+?) in (.+?)$",
+    "replace": "ターゲットのプレビュー: $2 の $1",
+    "prefix": "Targ"
+  },
+  {
+    "regex": "^An embedded page at (.+?) says$",
+    "replace": "$1 に埋め込まれているページの内容",
+    "prefix": "An e"
+  },
+  {
+    "regex": "^Out of quota · resets in (.+?)$",
+    "replace": "クォータ上限 · $1後にリセット",
+    "prefix": "Out "
+  },
+  {
+    "regex": "^Cancel sending message: (.+?)$",
+    "replace": "メッセージの送信をキャンセル: $1",
+    "prefix": "Canc"
+  },
+  {
+    "regex": "^Waiting for your input: (.+?)$",
+    "replace": "入力待ち: $1",
+    "prefix": "Wait"
+  },
+  {
+    "regex": "^Workflow app access \\((.+?)\\)$",
+    "replace": "ワークフローのアプリ アクセス（$1）",
+    "prefix": "Work"
+  },
+  {
+    "regex": "^Failed to save project: (.+?)$",
+    "replace": "プロジェクトを保存できませんでした: $1",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^Folder is larger than (.+?)MB$",
+    "replace": "フォルダのサイズが $1 MB を超えています",
+    "prefix": "Fold"
+  },
+  {
+    "regex": "^Yes, and always allow '(.+?)'$",
+    "replace": "はい、「$1」を常に許可します",
+    "prefix": "Yes,"
+  },
+  {
+    "regex": "^Error restarting (.+?): (.+?)$",
+    "replace": "$1 の再起動中にエラーが発生しました: $2",
+    "prefix": "Erro"
+  },
+  {
+    "regex": "^Could not attach image: (.+?)$",
+    "replace": "画像を添付できませんでした: $1",
+    "prefix": "Coul"
+  },
+  {
+    "regex": "^Step at index (.+?) not found$",
+    "replace": "インデックス $1 のステップが見つかりません",
+    "prefix": "Step"
+  },
+  {
+    "regex": "^Failed to remove (.+?): (.+?)$",
+    "replace": "$1 を削除できませんでした: $2",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^Open Settings again for (.+?)$",
+    "replace": "「$1」の設定をもう一度開く",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^Site data cleared for (.+?)\\.$",
+    "replace": "$1 のサイトデータを削除しました。",
+    "prefix": "Site"
+  },
+  {
+    "regex": "^Remove from history \\((.+?)\\)$",
+    "replace": "履歴から削除（$1）",
+    "prefix": "Remo"
+  },
+  {
+    "regex": "^Runs (.+?) on this computer\\.$",
+    "replace": "このコンピューターで $1 に実行します。",
+    "prefix": "Runs"
+  },
+  {
+    "regex": "^(.+?)\\. View site information$",
+    "replace": "$1。サイト情報を表示",
+    "prefix": ""
+  },
+  {
+    "regex": "^Captured DOM tree for (.+?)\\.$",
+    "replace": "$1 の DOM ツリーを取得しました。",
+    "prefix": "Capt"
+  },
+  {
+    "regex": "^Branch, current: (.+?), (.+?)$",
+    "replace": "ブランチ、現在: $1、$2",
+    "prefix": "Bran"
+  },
+  {
+    "regex": "^Open Google Chrome on (.+?)\\.$",
+    "replace": "$1 で Google Chrome を開いてください。",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^Error starting sign-in: (.+?)$",
+    "replace": "ログインの開始エラー: $1",
+    "prefix": "Erro"
+  },
+  {
+    "regex": "^Confirmation required: (.+?)$",
+    "replace": "確認が必要です: $1",
+    "prefix": "Conf"
+  },
+  {
+    "regex": "^Select Environment \\((.+?)\\)$",
+    "replace": "環境を選択（$1）",
+    "prefix": "Sele"
+  },
+  {
+    "regex": "^Allow this plugin to (.+?)\\?$",
+    "replace": "このプラグインに「$1」を許可しますか？",
+    "prefix": "Allo"
+  },
+  {
+    "regex": "^Could not open folder: (.+?)$",
+    "replace": "フォルダを開けませんでした: $1",
+    "prefix": "Coul"
+  },
+  {
+    "regex": "^Open Voice transcript, (.+?)$",
+    "replace": "音声文字起こしを開く、$1",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^Review permissions for (.+?)$",
+    "replace": "$1 の権限を確認",
+    "prefix": "Revi"
+  },
+  {
+    "regex": "^Show (.+?) in the list again$",
+    "replace": "$1 をリストに再度表示する",
+    "prefix": "Show"
+  },
+  {
+    "regex": "^Created automation \"(.+?)\"\\.$",
+    "replace": "オートメーション「$1」を作成しました",
+    "prefix": "Crea"
+  },
+  {
+    "regex": "^Disable (.+?) tool for (.+?)$",
+    "replace": "$2 の $1 ツールを無効にする",
+    "prefix": "Disa"
+  },
+  {
+    "regex": "^Enter a URL \\(e\\.g\\. (.+?)\\)$",
+    "replace": "URL を入力（例: $1）",
+    "prefix": "Ente"
+  },
+  {
+    "regex": "^Unmute Antigravity \\((.+?)\\)$",
+    "replace": "Antigravity のミュートを解除（$1）",
+    "prefix": "Unmu"
+  },
+  {
+    "regex": "^Target preview: (.+?) in app$",
+    "replace": "ターゲットのプレビュー: アプリ内の $1",
+    "prefix": "Targ"
+  },
+  {
+    "regex": "^Get Anything Done with (.+?)$",
+    "replace": "$1 であらゆる作業をこなしましょう",
+    "prefix": "Get "
+  },
+  {
+    "regex": "^Invalid notebook JSON: (.+?)$",
+    "replace": "ノートブックの JSON が無効です: $1",
+    "prefix": "Inva"
+  },
+  {
+    "regex": "^Authorization code for (.+?)$",
+    "replace": "$1 の認可コード",
+    "prefix": "Auth"
+  },
+  {
+    "regex": "^Select model, current: (.+?)$",
+    "replace": "モデルを選択、現在: $1",
+    "prefix": "Sele"
+  },
+  {
+    "regex": "^Switch environment \\((.+?)\\)$",
+    "replace": "環境を切り替え（$1）",
+    "prefix": "Swit"
+  },
+  {
+    "regex": "^Searching images for \"(.+?)\"$",
+    "replace": "「$1」の画像を検索しています",
+    "prefix": "Sear"
+  },
+  {
+    "regex": "^Automation backlog \\((.+?)\\)$",
+    "replace": "自動化のバックログ（$1）",
+    "prefix": "Auto"
+  },
+  {
+    "regex": "^Decline invitation to (.+?)$",
+    "replace": "$1 への招待を辞退",
+    "prefix": "Decl"
+  },
+  {
+    "regex": "^Manage (.+?) app settings\\.$",
+    "replace": "$1 アプリの設定を管理します。",
+    "prefix": "Mana"
+  },
+  {
+    "regex": "^View video attachment (.+?)$",
+    "replace": "添付動画 $1 を表示",
+    "prefix": "View"
+  },
+  {
+    "regex": "^Delete side question: (.+?)$",
+    "replace": "サイド質問を削除: $1",
+    "prefix": "Dele"
+  },
+  {
+    "regex": "^(.+?) \\(disabled by admin\\)$",
+    "replace": "$1（管理者により無効にされています）",
+    "prefix": ""
+  },
+  {
+    "regex": "^(.+?) Queues after the turn$",
+    "replace": "$1 ターン後にキューに追加します",
+    "prefix": ""
+  },
+  {
+    "regex": "^No apps found for \"(.+?)\"\\.$",
+    "replace": "「$1」に一致するアプリが見つかりませんでした。",
+    "prefix": "No a"
+  },
+  {
+    "regex": "^Error updating agent: (.+?)$",
+    "replace": "エージェントの更新中にエラーが発生しました: $1",
+    "prefix": "Erro"
+  },
+  {
+    "regex": "^Managed by the (.+?) plugin$",
+    "replace": "プラグイン「$1」によって管理",
+    "prefix": "Mana"
+  },
+  {
+    "regex": "^Failed to add server: (.+?)$",
+    "replace": "サーバーを追加できませんでした: $1",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^Required to continue: (.+?)$",
+    "replace": "続行に必要な項目: $1",
+    "prefix": "Requ"
+  },
+  {
+    "regex": "^Disable Word Wrap \\((.+?)\\)$",
+    "replace": "右端での折り返しを無効にする（$1）",
+    "prefix": "Disa"
+  },
+  {
+    "regex": "^(.+?) in (.+?), always on\\.$",
+    "replace": "$2 で $1（常時オン）。",
+    "prefix": ""
+  },
+  {
+    "regex": "^Preview unavailable — (.+?)$",
+    "replace": "プレビューを利用できません: $1",
+    "prefix": "Prev"
+  },
+  {
+    "regex": "^View image attachment (.+?)$",
+    "replace": "添付画像 $1 を表示",
+    "prefix": "View"
+  },
+  {
+    "regex": "^Enable (.+?) tool for (.+?)$",
+    "replace": "$2 の $1 ツールを有効にする",
+    "prefix": "Enab"
+  },
+  {
+    "regex": "^Could not load (.+?): (.+?)$",
+    "replace": "$1 を読み込めませんでした: $2",
+    "prefix": "Coul"
+  },
+  {
+    "regex": "^Available for (.+?) project$",
+    "replace": "$1 プロジェクトで利用可能",
+    "prefix": "Avai"
+  },
+  {
+    "regex": "^Showing all (.+?) instances$",
+    "replace": "全 $1 件のインスタンスを表示しています",
+    "prefix": "Show"
+  },
+  {
+    "regex": "^Available AI credits: (.+?)$",
+    "replace": "利用可能な AI クレジット: $1",
+    "prefix": "Avai"
+  },
+  {
+    "regex": "^Failed to save (.+?): (.+?)$",
+    "replace": "$1 の保存に失敗しました: $2",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^Open Live transcript, (.+?)$",
+    "replace": "Live 文字起こしを開く、$1",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^No bundle found for (.+?)\\.$",
+    "replace": "$1 に該当するバンドルが見つかりません。",
+    "prefix": "No b"
+  },
+  {
+    "regex": "^Proceed to (.+?) \\(unsafe\\)$",
+    "replace": "$1 にアクセスする（安全ではありません）",
+    "prefix": "Proc"
+  },
+  {
+    "regex": "^No connectors match “(.+?)”$",
+    "replace": "「$1」に一致するコネクタはありません",
+    "prefix": "No c"
+  },
+  {
+    "regex": "^(.+?), voice (.+?) of (.+?)$",
+    "replace": "$1、$3 個中 $2 番目の音声",
+    "prefix": ""
+  },
+  {
+    "regex": "^Searched images for \"(.+?)\"$",
+    "replace": "「$1」の画像を検索しました",
+    "prefix": "Sear"
+  },
+  {
+    "regex": "^Published (.+?) to origin\\.$",
+    "replace": "$1 を origin に公開しました。",
+    "prefix": "Publ"
+  },
+  {
+    "regex": "^Side question failed: (.+?)$",
+    "replace": "サイド質問に失敗しました: $1",
+    "prefix": "Side"
+  },
+  {
+    "regex": "^No plugin found for (.+?)\\.$",
+    "replace": "$1 に該当するプラグインが見つかりません。",
+    "prefix": "No p"
+  },
+  {
+    "regex": "^Failed to load (.+?): (.+?)$",
+    "replace": "$1 の読み込みに失敗しました: $2",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^Plugins environment: (.+?)$",
+    "replace": "プラグイン環境: $1",
+    "prefix": "Plug"
+  },
+  {
+    "regex": "^Zoom final result of (.+?)$",
+    "replace": "$1 の最終結果を拡大",
+    "prefix": "Zoom"
+  },
+  {
+    "regex": "^Error while running: (.+?)$",
+    "replace": "実行中にエラー: $1",
+    "prefix": "Erro"
+  },
+  {
+    "regex": "^Relaunch the app for (.+?)$",
+    "replace": "「$1」を適用するためアプリを再起動",
+    "prefix": "Rela"
+  },
+  {
+    "regex": "^Allow the (.+?) to (.+?)\\?$",
+    "replace": "$1 に「$2」を許可しますか？",
+    "prefix": "Allo"
+  },
+  {
+    "regex": "^(.+?) refused to connect\\.$",
+    "replace": "$1 で接続が拒否されました。",
+    "prefix": ""
+  },
+  {
+    "regex": "^Accept invitation to (.+?)$",
+    "replace": "$1 への招待を承認",
+    "prefix": "Acce"
+  },
+  {
+    "regex": "^Upload all local \\((.+?)\\)$",
+    "replace": "ローカルをすべてアップロード（$1）",
+    "prefix": "Uplo"
+  },
+  {
+    "regex": "^Hold (.+?) to add to Agent$",
+    "replace": "$1 を押したままエージェントに追加",
+    "prefix": "Hold"
+  },
+  {
+    "regex": "^Generation Steps \\((.+?)\\)$",
+    "replace": "生成ステップ（$1）",
+    "prefix": "Gene"
+  },
+  {
+    "regex": "^Context window (.+?)% full$",
+    "replace": "コンテキスト ウィンドウは $1% 使用されています",
+    "prefix": "Cont"
+  },
+  {
+    "regex": "^Error toggling tool: (.+?)$",
+    "replace": "ツールの切り替えエラー: $1",
+    "prefix": "Erro"
+  },
+  {
+    "regex": "^Downloads, (.+?)% complete$",
+    "replace": "ダウンロード、$1% 完了",
+    "prefix": "Down"
+  },
+  {
+    "regex": "^(.+?) — restore split view$",
+    "replace": "$1: 分割ビューを復元",
+    "prefix": ""
+  },
+  {
+    "regex": "^Sign in to (.+?) \\((.+?)\\)$",
+    "replace": "$1（$2）にログイン",
+    "prefix": "Sign"
+  },
+  {
+    "regex": "^Started voice chat · (.+?)$",
+    "replace": "音声チャットを開始しました · $1",
+    "prefix": "Star"
+  },
+  {
+    "regex": "^Mute Antigravity \\((.+?)\\)$",
+    "replace": "Antigravity をミュート（$1）",
+    "prefix": "Mute"
+  },
+  {
+    "regex": "^Toggle Word Wrap \\((.+?)\\)$",
+    "replace": "右端での折り返しの切り替え（$1）",
+    "prefix": "Togg"
+  },
+  {
+    "regex": "^Collapse threads for (.+?)$",
+    "replace": "$1 のスレッドを折りたたむ",
+    "prefix": "Coll"
+  },
+  {
+    "regex": "^Enable Word Wrap \\((.+?)\\)$",
+    "replace": "右端での折り返しを有効にする（$1）",
+    "prefix": "Enab"
+  },
+  {
+    "regex": "^Stopped voice chat · (.+?)$",
+    "replace": "音声チャットを終了しました · $1",
+    "prefix": "Stop"
+  },
+  {
+    "regex": "^(.+?) is not responding\\.$",
+    "replace": "$1 が応答していません。",
+    "prefix": ""
+  },
+  {
+    "regex": "^Adding plugins from (.+?)$",
+    "replace": "「$1」からプラグインを追加しています",
+    "prefix": "Addi"
+  },
+  {
+    "regex": "^Removed (.+?) from Recent$",
+    "replace": "$1 を最近使った項目から削除しました",
+    "prefix": "Remo"
+  },
+  {
+    "regex": "^Failed to start \"(.+?)\"\\.$",
+    "replace": "「$1」を開始できませんでした",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^Search Google for \"(.+?)\"$",
+    "replace": "Google で「$1」を検索",
+    "prefix": "Sear"
+  },
+  {
+    "regex": "^Open image (.+?) of (.+?)$",
+    "replace": "$2 枚中 $1 枚目の画像を開く",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^Couldn't connect to (.+?)$",
+    "replace": "$1 に接続できませんでした",
+    "prefix": "Coul"
+  },
+  {
+    "regex": "^No settings match “(.+?)”$",
+    "replace": "「$1」に一致する設定はありません",
+    "prefix": "No s"
+  },
+  {
+    "regex": "^Typing '(.+?)' in Browser$",
+    "replace": "ブラウザに「$1」と入力しています",
+    "prefix": "Typi"
+  },
+  {
+    "regex": "^User uploaded media (.+?)$",
+    "replace": "ユーザーがアップロードしたメディア $1",
+    "prefix": "User"
+  },
+  {
+    "regex": "^Select Worktree \\((.+?)\\)$",
+    "replace": "ワークツリーを選択（$1）",
+    "prefix": "Sele"
+  },
+  {
+    "regex": "^Deleted cookies for (.+?)$",
+    "replace": "$1 の Cookie を削除しました",
+    "prefix": "Dele"
+  },
+  {
+    "regex": "^Go to turn (.+?) of (.+?)$",
+    "replace": "$2 ターン中 $1 ターン目に移動",
+    "prefix": "Go t"
+  },
+  {
+    "regex": "^Thinking effort for (.+?)$",
+    "replace": "$1 の思考強度",
+    "prefix": "Thin"
+  },
+  {
+    "regex": "^Pressing (.+?) in Browser$",
+    "replace": "ブラウザで $1 キーを押しています",
+    "prefix": "Pres"
+  },
+  {
+    "regex": "^Add network secret: (.+?)$",
+    "replace": "ネットワーク シークレットを追加: $1",
+    "prefix": "Add "
+  },
+  {
+    "regex": "^Enter a value for (.+?)\\.$",
+    "replace": "$1 の値を入力してください。",
+    "prefix": "Ente"
+  },
+  {
+    "regex": "^Couldn't load apps: (.+?)$",
+    "replace": "アプリを読み込めませんでした: $1",
+    "prefix": "Coul"
+  },
+  {
+    "regex": "^Open video (.+?) of (.+?)$",
+    "replace": "動画 $1 / $2 を開く",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^Amended commit on (.+?)\\.$",
+    "replace": "$1 のコミットを修正しました。",
+    "prefix": "Amen"
+  },
+  {
+    "regex": "^Hide (.+?) from this list$",
+    "replace": "$1 をこのリストから非表示にする",
+    "prefix": "Hide"
+  },
+  {
+    "regex": "^Remove context from (.+?)$",
+    "replace": "$1 からのコンテキストを削除",
+    "prefix": "Remo"
+  },
+  {
+    "regex": "^Unable to load PDF: (.+?)$",
+    "replace": "PDF を読み込めませんでした: $1",
+    "prefix": "Unab"
+  },
+  {
+    "regex": "^Agent can (.+?) for (.+?)$",
+    "replace": "エージェントは $2 に対して $1 を実行可能",
+    "prefix": "Agen"
+  },
+  {
+    "regex": "^Searching web for \"(.+?)\"$",
+    "replace": "「$1」をウェブ検索しています",
+    "prefix": "Sear"
+  },
+  {
+    "regex": "^Error while running (.+?)$",
+    "replace": "$1 の実行中にエラー",
+    "prefix": "Erro"
+  },
+  {
+    "regex": "^Select Sidebar Item (.+?)$",
+    "replace": "サイドバー項目 $1 を選択",
+    "prefix": "Sele"
+  },
+  {
+    "regex": "^Required to create: (.+?)$",
+    "replace": "作成に必要な項目: $1",
+    "prefix": "Requ"
+  },
+  {
+    "regex": "^Zoom (.+?)%, reset to fit$",
+    "replace": "ズーム $1%、画面に合わせてリセット",
+    "prefix": "Zoom"
+  },
+  {
+    "regex": "^Using browser \\((.+?)s\\)$",
+    "replace": "ブラウザを使用中（$1 秒）",
+    "prefix": "Usin"
+  },
+  {
+    "regex": "^Typed '(.+?)' in Browser$",
+    "replace": "ブラウザに「$1」と入力しました",
+    "prefix": "Type"
+  },
+  {
+    "regex": "^Delete cookies for (.+?)$",
+    "replace": "$1 の Cookie を削除",
+    "prefix": "Dele"
+  },
+  {
+    "regex": "^Build with (.+?) Plugins$",
+    "replace": "Build with $1 プラグイン",
+    "prefix": "Buil"
+  },
+  {
+    "regex": "^(.+?) uploaded to Remote$",
+    "replace": "$1 を Remote にアップロードしました",
+    "prefix": ""
+  },
+  {
+    "regex": "^Hide non-admin \\((.+?)\\)$",
+    "replace": "非管理者を非表示（$1）",
+    "prefix": "Hide"
+  },
+  {
+    "regex": "^No sites match “(.+?)”\\.$",
+    "replace": "「$1」に一致するサイトはありません。",
+    "prefix": "No s"
+  },
+  {
+    "regex": "^Trust folders in (.+?)\\?$",
+    "replace": "$1 内のフォルダを信頼しますか？",
+    "prefix": "Trus"
+  },
+  {
+    "regex": "^No app found for (.+?)\\.$",
+    "replace": "$1 に該当するアプリが見つかりません。",
+    "prefix": "No a"
+  },
+  {
+    "regex": "^System default \\((.+?)\\)$",
+    "replace": "システムのデフォルト（$1）",
+    "prefix": "Syst"
+  },
+  {
+    "regex": "^Import cookies for (.+?)$",
+    "replace": "$1 の Cookie をインポート",
+    "prefix": "Impo"
+  },
+  {
+    "regex": "^Failed to delete \"(.+?)\"$",
+    "replace": "「$1」を削除できませんでした",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^Show submitted \\((.+?)\\)$",
+    "replace": "送信済みを表示（$1）",
+    "prefix": "Show"
+  },
+  {
+    "regex": "^Remove (.+?) from Recent$",
+    "replace": "$1 を最近使った項目から削除",
+    "prefix": "Remo"
+  },
+  {
+    "regex": "^Expand threads for (.+?)$",
+    "replace": "$1 のスレッドを展開",
+    "prefix": "Expa"
+  },
+  {
+    "regex": "^Failed to update \"(.+?)\"$",
+    "replace": "「$1」を更新できませんでした",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^Exited with code (.+?)\\.$",
+    "replace": "コード $1 で終了しました。",
+    "prefix": "Exit"
+  },
+  {
+    "regex": "^Shortcut (.+?) for (.+?)$",
+    "replace": "$2 のショートカット: $1",
+    "prefix": "Shor"
+  },
+  {
+    "regex": "^(.+?)\\. Click to retry\\.$",
+    "replace": "$1。クリックして再試行してください。",
+    "prefix": ""
+  },
+  {
+    "regex": "^More for (.+?) \\((.+?)\\)$",
+    "replace": "$1（$2）のその他のオプション",
+    "prefix": "More"
+  },
+  {
+    "regex": "^Clicking element \"(.+?)\"$",
+    "replace": "要素「$1」をクリックしています",
+    "prefix": "Clic"
+  },
+  {
+    "regex": "^Working Directory: (.+?)$",
+    "replace": "作業ディレクトリ: $1",
+    "prefix": "Work"
+  },
+  {
+    "regex": "^Working directory: (.+?)$",
+    "replace": "作業ディレクトリ: $1",
+    "prefix": "Work"
+  },
+  {
+    "regex": "^Pressed (.+?) in Browser$",
+    "replace": "ブラウザで $1 キーを押しました",
+    "prefix": "Pres"
+  },
+  {
+    "regex": "^Keyboard input for (.+?)$",
+    "replace": "$1 へのキーボード入力",
+    "prefix": "Keyb"
+  },
+  {
+    "regex": "^Relaunch (.+?) for (.+?)$",
+    "replace": "「$2」を適用するため $1 を再起動",
+    "prefix": "Rela"
+  },
+  {
+    "regex": "^Task \"(.+?)\" not found\\.$",
+    "replace": "タスク「$1」が見つかりません。",
+    "prefix": "Task"
+  },
+  {
+    "regex": "^Update cookies for (.+?)$",
+    "replace": "$1 の Cookie を更新",
+    "prefix": "Upda"
+  },
+  {
+    "regex": "^Declined invite to (.+?)$",
+    "replace": "$1 への招待を辞退しました",
+    "prefix": "Decl"
+  },
+  {
+    "regex": "^Searched web for \"(.+?)\"$",
+    "replace": "「$1」をウェブ検索しました",
+    "prefix": "Sear"
+  },
+  {
+    "regex": "^Add New Handler to (.+?)$",
+    "replace": "「$1」に新しいハンドラを追加",
+    "prefix": "Add "
+  },
+  {
+    "regex": "^Generating with (.+?) 🍌$",
+    "replace": "$1 で生成中 🍌",
+    "prefix": "Gene"
+  },
+  {
+    "regex": "^Your plan: (.+?) \\(ADC\\)$",
+    "replace": "現在のプラン: $1（ADC）",
+    "prefix": "Your"
+  },
+  {
+    "regex": "^No settings match (.+?)$",
+    "replace": "$1 に一致する設定はありません",
+    "prefix": "No s"
+  },
+  {
+    "regex": "^(.+?) is no longer open$",
+    "replace": "$1 はもう開いていません",
+    "prefix": ""
+  },
+  {
+    "regex": "^Upload failed for (.+?)$",
+    "replace": "$1 のアップロードに失敗しました",
+    "prefix": "Uplo"
+  },
+  {
+    "regex": "^Delete All (.+?) Data\\?$",
+    "replace": "$1 のすべてのデータを削除しますか？",
+    "prefix": "Dele"
+  },
+  {
+    "regex": "^Question (.+?) of (.+?)$",
+    "replace": "質問 $1 / $2",
+    "prefix": "Ques"
+  },
+  {
+    "regex": "^Unable to search @(.+?)$",
+    "replace": "@$1 を検索できません",
+    "prefix": "Unab"
+  },
+  {
+    "regex": "^Plugin installed: (.+?)$",
+    "replace": "プラグインをインストールしました: $1",
+    "prefix": "Plug"
+  },
+  {
+    "regex": "^Attachment error: (.+?)$",
+    "replace": "添付ファイル エラー: $1",
+    "prefix": "Atta"
+  },
+  {
+    "regex": "^Publish (.+?) to origin$",
+    "replace": "$1 を origin に公開",
+    "prefix": "Publ"
+  },
+  {
+    "regex": "^Browser tools \\((.+?)\\)$",
+    "replace": "ブラウザ ツール（$1）",
+    "prefix": "Brow"
+  },
+  {
+    "regex": "^Clicked element \"(.+?)\"$",
+    "replace": "要素「$1」をクリックしました",
+    "prefix": "Clic"
+  },
+  {
+    "regex": "^Open conversation (.+?)$",
+    "replace": "会話 $1 を開く",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^Yes, always allow (.+?)$",
+    "replace": "はい、$1 を常に許可します",
+    "prefix": "Yes,"
+  },
+  {
+    "regex": "^Task completed in (.+?)$",
+    "replace": "$1 でタスクが完了しました",
+    "prefix": "Task"
+  },
+  {
+    "regex": "^Required to save: (.+?)$",
+    "replace": "保存に必要な項目: $1",
+    "prefix": "Requ"
+  },
+  {
+    "regex": "^Open Settings for (.+?)$",
+    "replace": "「$1」の設定を開く",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^Minimum length is (.+?)$",
+    "replace": "最小文字数は $1 です",
+    "prefix": "Mini"
+  },
+  {
+    "regex": "^Managed by plugin (.+?)$",
+    "replace": "プラグイン「$1」により管理",
+    "prefix": "Mana"
+  },
+  {
+    "regex": "^Select model with (.+?)$",
+    "replace": "$1 でモデルを選択してください",
+    "prefix": "Sele"
+  },
+  {
+    "regex": "^Automation error: (.+?)$",
+    "replace": "自動化エラー: $1",
+    "prefix": "Auto"
+  },
+  {
+    "regex": "^From workflow \\((.+?)\\)$",
+    "replace": "ワークフロー（$1）から",
+    "prefix": "From"
+  },
+  {
+    "regex": "^Target preview in (.+?)$",
+    "replace": "$1 のターゲット プレビュー",
+    "prefix": "Targ"
+  },
+  {
+    "regex": "^Suggested plugin: (.+?)$",
+    "replace": "おすすめプラグイン: $1",
+    "prefix": "Sugg"
+  },
+  {
+    "regex": "^Help us improve (.+?)\\.$",
+    "replace": "$1 の改善にご協力ください。",
+    "prefix": "Help"
+  },
+  {
+    "regex": "^All changes since (.+?)$",
+    "replace": "$1 以降のすべての変更",
+    "prefix": "All "
+  },
+  {
+    "regex": "^Generated with (.+?) 🍌$",
+    "replace": "$1 で生成しました 🍌",
+    "prefix": "Gene"
+  },
+  {
+    "regex": "^(.+?) Sends immediately$",
+    "replace": "$1 すぐに送信します",
+    "prefix": ""
+  },
+  {
+    "regex": "^Until Tomorrow, (.+?)\\.$",
+    "replace": "明日の $1 まで。",
+    "prefix": "Unti"
+  },
+  {
+    "regex": "^(.+?) download progress$",
+    "replace": "「$1」のダウンロードの進行状況",
+    "prefix": ""
+  },
+  {
+    "regex": "^Maximum length is (.+?)$",
+    "replace": "最大文字数は $1 です",
+    "prefix": "Maxi"
+  },
+  {
+    "regex": "^Authenticated as (.+?)$",
+    "replace": "$1 として認証済み",
+    "prefix": "Auth"
+  },
+  {
+    "regex": "^(.+?) is unavailable\\.$",
+    "replace": "$1 は利用できません。",
+    "prefix": ""
+  },
+  {
+    "regex": "^Generate with (.+?) 🍌$",
+    "replace": "$1 で生成 🍌",
+    "prefix": "Gene"
+  },
+  {
+    "regex": "^Rewind to before (.+?)$",
+    "replace": "「$1」の前に巻き戻し",
+    "prefix": "Rewi"
+  },
+  {
+    "regex": "^Add shortcut for (.+?)$",
+    "replace": "$1 のショートカットを追加",
+    "prefix": "Add "
+  },
+  {
+    "regex": "^Reads (.+?), read-only$",
+    "replace": "読み取り: $1（読み取り専用）",
+    "prefix": "Read"
+  },
+  {
+    "regex": "^Hid (.+?) from sidebar$",
+    "replace": "$1 をサイドバーで非表示にしました",
+    "prefix": "Hid "
+  },
+  {
+    "regex": "^More options for (.+?)$",
+    "replace": "$1 のその他のオプション",
+    "prefix": "More"
+  },
+  {
+    "regex": "^More actions for (.+?)$",
+    "replace": "$1 のその他の操作",
+    "prefix": "More"
+  },
+  {
+    "regex": "^Choose model for (.+?)$",
+    "replace": "$1 のモデルを選択",
+    "prefix": "Choo"
+  },
+  {
+    "regex": "^Send feedback as (.+?)$",
+    "replace": "$1 としてフィードバックを送信する",
+    "prefix": "Send"
+  },
+  {
+    "regex": "^Minimum value is (.+?)$",
+    "replace": "最小値は $1 です",
+    "prefix": "Mini"
+  },
+  {
+    "regex": "^(.+?) \\(experimental\\)$",
+    "replace": "$1（試験運用版）",
+    "prefix": ""
+  },
+  {
+    "regex": "^Unable to read \"(.+?)\"$",
+    "replace": "「$1」を読み取れませんでした",
+    "prefix": "Unab"
+  },
+  {
+    "regex": "^Maximum value is (.+?)$",
+    "replace": "最大値は $1 です",
+    "prefix": "Maxi"
+  },
+  {
+    "regex": "^Reset (.+?) to default$",
+    "replace": "$1 をデフォルトにリセット",
+    "prefix": "Rese"
+  },
+  {
+    "regex": "^Learn more about (.+?)$",
+    "replace": "$1 について詳しく見る",
+    "prefix": "Lear"
+  },
+  {
+    "regex": "^Click again in (.+?)\\.$",
+    "replace": "$1 をもう一度クリックしてください。",
+    "prefix": "Clic"
+  },
+  {
+    "regex": "^View (.+?) full screen$",
+    "replace": "$1を全画面で表示",
+    "prefix": "View"
+  },
+  {
+    "regex": "^Upload (.+?) to Remote$",
+    "replace": "$1 を Remote にアップロード",
+    "prefix": "Uplo"
+  },
+  {
+    "regex": "^Failed to save \"(.+?)\"$",
+    "replace": "「$1」を保存できませんでした",
+    "prefix": "Fail"
+  },
+  {
+    "regex": "^Input must match (.+?)$",
+    "replace": "入力は $1 に一致する必要があります",
+    "prefix": "Inpu"
+  },
+  {
+    "regex": "^Already saved in (.+?)$",
+    "replace": "$1 に保存済みです",
+    "prefix": "Alre"
+  },
+  {
+    "regex": "^Started during “(.+?)”$",
+    "replace": "「$1」の実行中に開始",
+    "prefix": "Star"
+  },
+  {
+    "regex": "^Conflicts with \"(.+?)\"$",
+    "replace": "「$1」と競合しています",
+    "prefix": "Conf"
+  },
+  {
+    "regex": "^Branch, current: (.+?)$",
+    "replace": "ブランチ、現在: $1",
+    "prefix": "Bran"
+  },
+  {
+    "regex": "^Could not read (.+?)\\.$",
+    "replace": "$1 を読み込めませんでした。",
+    "prefix": "Coul"
+  },
+  {
+    "regex": "^Skill installed: (.+?)$",
+    "replace": "スキルをインストールしました: $1",
+    "prefix": "Skil"
+  },
+  {
+    "regex": "^Remove (.+?) from list$",
+    "replace": "「$1」をリストから削除",
+    "prefix": "Remo"
+  },
+  {
+    "regex": "^(.+?), (.+?), Offline$",
+    "replace": "$1、$2、オフライン",
+    "prefix": ""
+  },
+  {
+    "regex": "^(.+?) · This computer$",
+    "replace": "$1 · このパソコン",
+    "prefix": ""
+  },
+  {
+    "regex": "^Uploading (.+?)\\.\\.\\.$",
+    "replace": "$1 をアップロード中...",
+    "prefix": "Uplo"
+  },
+  {
+    "regex": "^Trusted through (.+?)$",
+    "replace": "$1 経由で信頼済み",
+    "prefix": "Trus"
+  },
+  {
+    "regex": "^Retry uploading (.+?)$",
+    "replace": "$1 のアップロードを再試行",
+    "prefix": "Retr"
+  },
+  {
+    "regex": "^(.+?), setup required$",
+    "replace": "$1、セットアップが必要",
+    "prefix": ""
+  },
+  {
+    "regex": "^Playback speed (.+?)x$",
+    "replace": "再生速度 $1 倍",
+    "prefix": "Play"
+  },
+  {
+    "regex": "^Sign in to use (.+?)!$",
+    "replace": "$1 を使用するにはログインしてください。",
+    "prefix": "Sign"
+  },
+  {
+    "regex": "^Using browser · (.+?)$",
+    "replace": "ブラウザを使用中 · $1",
+    "prefix": "Usin"
+  },
+  {
+    "regex": "^(.+?) agents are busy$",
+    "replace": "$1 エージェントが混雑しています",
+    "prefix": ""
+  },
+  {
+    "regex": "^Fix with Agent: (.+?)$",
+    "replace": "エージェントで修正: $1",
+    "prefix": "Fix "
+  },
+  {
+    "regex": "^(.+?): Connect GitHub$",
+    "replace": "$1: GitHub に接続",
+    "prefix": ""
+  },
+  {
+    "regex": "^Work locally on (.+?)$",
+    "replace": "$1 でローカルに作業します",
+    "prefix": "Work"
+  },
+  {
+    "regex": "^Replace secret: (.+?)$",
+    "replace": "シークレットを置き換え: $1",
+    "prefix": "Repl"
+  },
+  {
+    "regex": "^\\[(.+?)\\] User: (.+?)$",
+    "replace": "[$1] ユーザー: $2",
+    "prefix": ""
+  },
+  {
+    "regex": "^Section header: (.+?)$",
+    "replace": "セクション ヘッダー: $1",
+    "prefix": "Sect"
+  },
+  {
+    "regex": "^(.+?) · Not signed in$",
+    "replace": "$1 · 未ログイン",
+    "prefix": ""
+  },
+  {
+    "regex": "^(.+?) \\(unavailable\\)$",
+    "replace": "$1（使用不可）",
+    "prefix": ""
+  },
+  {
+    "regex": "^Delete all (.+?) data$",
+    "replace": "$1 のデータをすべて削除",
+    "prefix": "Dele"
+  },
+  {
+    "regex": "^Sign-in failed: (.+?)$",
+    "replace": "ログインに失敗しました: $1",
+    "prefix": "Sign"
+  },
+  {
+    "regex": "^Enlarged media: (.+?)$",
+    "replace": "拡大表示されたメディア: $1",
+    "prefix": "Enla"
+  },
+  {
+    "regex": "^Take control of (.+?)$",
+    "replace": "$1 の操作を引き継ぐ",
+    "prefix": "Take"
+  },
+  {
+    "regex": "^Open the (.+?) plugin$",
+    "replace": "$1 プラグインを開く",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^Connect GitHub: (.+?)$",
+    "replace": "GitHub に接続: $1",
+    "prefix": "Conn"
+  },
+  {
+    "regex": "^From workflow: (.+?)$",
+    "replace": "ワークフローから: $1",
+    "prefix": "From"
+  },
+  {
+    "regex": "^Invalid embed: (.+?)$",
+    "replace": "無効な埋め込み: $1",
+    "prefix": "Inva"
+  },
+  {
+    "regex": "^Forward (.+?)s \\(→\\)$",
+    "replace": "$1 秒進む（→）",
+    "prefix": "Forw"
+  },
+  {
+    "regex": "^Open Subagent: (.+?)$",
+    "replace": "サブエージェントを開く: $1",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^Move to Group: (.+?)$",
+    "replace": "グループに移動: $1",
+    "prefix": "Move"
+  },
+  {
+    "regex": "^Committed to (.+?)\\.$",
+    "replace": "$1 にコミットしました。",
+    "prefix": "Comm"
+  },
+  {
+    "regex": "^Thinking \\((.+?)s\\)…$",
+    "replace": "思考中（$1 秒）…",
+    "prefix": "Thin"
+  },
+  {
+    "regex": "^Checked out in (.+?)$",
+    "replace": "$1 でチェックアウト済み",
+    "prefix": "Chec"
+  },
+  {
+    "regex": "^SSH Config \\((.+?)\\)$",
+    "replace": "SSH 設定（$1）",
+    "prefix": "SSH "
+  },
+  {
+    "regex": "^You are now on (.+?)$",
+    "replace": "$1 プランに切り替わりました",
+    "prefix": "You "
+  },
+  {
+    "regex": "^(.+?) is read-only\\.$",
+    "replace": "$1 は読み取り専用です。",
+    "prefix": ""
+  },
+  {
+    "regex": "^(.+?)px horizontally$",
+    "replace": "水平方向に $1 px",
+    "prefix": ""
+  },
+  {
+    "regex": "^Hold (.+?) to upload$",
+    "replace": "$1 を押したままアップロード",
+    "prefix": "Hold"
+  },
+  {
+    "regex": "^Show (.+?) in folder$",
+    "replace": "「$1」をフォルダに表示",
+    "prefix": "Show"
+  },
+  {
+    "regex": "^Started from “(.+?)”$",
+    "replace": "「$1」から開始",
+    "prefix": "Star"
+  },
+  {
+    "regex": "^Sent response: (.+?)$",
+    "replace": "回答を送信しました: $1",
+    "prefix": "Sent"
+  },
+  {
+    "regex": "^Side Question: (.+?)$",
+    "replace": "サイド質問: $1",
+    "prefix": "Side"
+  },
+  {
+    "regex": "^Unmute mic \\((.+?)\\)$",
+    "replace": "マイクのミュートを解除（$1）",
+    "prefix": "Unmu"
+  },
+  {
+    "regex": "^New secret for (.+?)$",
+    "replace": "$1 の新しいシークレット",
+    "prefix": "New "
+  },
+  {
+    "regex": "^Enable & apply (.+?)$",
+    "replace": "「$1」を有効にして適用",
+    "prefix": "Enab"
+  },
+  {
+    "regex": "^Connecting to (.+?)…$",
+    "replace": "$1 に接続しています…",
+    "prefix": "Conn"
+  },
+  {
+    "regex": "^Updated (.+?), (.+?)$",
+    "replace": "更新: $1 $2",
+    "prefix": "Upda"
+  },
+  {
+    "regex": "^Screenshot for (.+?)$",
+    "replace": "「$1」のスクリーンショット",
+    "prefix": "Scre"
+  },
+  {
+    "regex": "^Artifact image (.+?)$",
+    "replace": "アーティファクト画像 $1",
+    "prefix": "Arti"
+  },
+  {
+    "regex": "^Permission for (.+?)$",
+    "replace": "$1 の権限",
+    "prefix": "Perm"
+  },
+  {
+    "regex": "^View Diff for (.+?)$",
+    "replace": "「$1」の差分を表示",
+    "prefix": "View"
+  },
+  {
+    "regex": "^Couldn't open (.+?)$",
+    "replace": "$1 を開けませんでした",
+    "prefix": "Coul"
+  },
+  {
+    "regex": "^Restarted \"(.+?)\"\\.$",
+    "replace": "「$1」を再起動しました。",
+    "prefix": "Rest"
+  },
+  {
+    "regex": "^Organization: (.+?)$",
+    "replace": "組織: $1",
+    "prefix": "Orga"
+  },
+  {
+    "regex": "^No (.+?) workspaces$",
+    "replace": "$1 ワークスペースはありません",
+    "prefix": ""
+  },
+  {
+    "regex": "^Auth code for (.+?)$",
+    "replace": "$1 の認証コード",
+    "prefix": "Auth"
+  },
+  {
+    "regex": "^Select all in (.+?)$",
+    "replace": "「$1」内のすべてを選択",
+    "prefix": "Sele"
+  },
+  {
+    "regex": "^No audio from (.+?)$",
+    "replace": "音声なし: $1",
+    "prefix": "No a"
+  },
+  {
+    "regex": "^Worktree from (.+?)$",
+    "replace": "$1 からワークツリーを作成します",
+    "prefix": "Work"
+  },
+  {
+    "regex": "^Step (.+?) of (.+?)$",
+    "replace": "ステップ $1/$2",
+    "prefix": "Step"
+  },
+  {
+    "regex": "^Make default: (.+?)$",
+    "replace": "デフォルトに設定: $1",
+    "prefix": "Make"
+  },
+  {
+    "regex": "^Upload error: (.+?)$",
+    "replace": "アップロード エラー: $1",
+    "prefix": "Uplo"
+  },
+  {
+    "regex": "^Add label for (.+?)$",
+    "replace": "$1 にラベルを追加",
+    "prefix": "Add "
+  },
+  {
+    "regex": "^Thinking for (.+?)s$",
+    "replace": "思考中（$1 秒）",
+    "prefix": "Thin"
+  },
+  {
+    "regex": "^Add (.+?) resources$",
+    "replace": "$1 のリソースを追加",
+    "prefix": "Add "
+  },
+  {
+    "regex": "^Showing (.+?) again$",
+    "replace": "$1 を再度表示しています",
+    "prefix": "Show"
+  },
+  {
+    "regex": "^Wants to run: (.+?)$",
+    "replace": "実行要求: $1",
+    "prefix": "Want"
+  },
+  {
+    "regex": "^Show more \\((.+?)\\)$",
+    "replace": "さらに表示（$1）",
+    "prefix": "Show"
+  },
+  {
+    "regex": "^Start Best-of-(.+?)$",
+    "replace": "Best-of-$1 を開始",
+    "prefix": "Star"
+  },
+  {
+    "regex": "^Edit comment: (.+?)$",
+    "replace": "コメントを編集: $1",
+    "prefix": "Edit"
+  },
+  {
+    "regex": "^Turn (.+?) of (.+?)$",
+    "replace": "$2 ターン中 $1 ターン目",
+    "prefix": "Turn"
+  },
+  {
+    "regex": "^Edit (.+?) in chat$",
+    "replace": "「$1」をチャットで編集",
+    "prefix": "Edit"
+  },
+  {
+    "regex": "^(.+?) color picker$",
+    "replace": "$1 カラー ピッカー",
+    "prefix": ""
+  },
+  {
+    "regex": "^(.+?)px vertically$",
+    "replace": "垂直方向に $1 px",
+    "prefix": ""
+  },
+  {
+    "regex": "^App view for (.+?)$",
+    "replace": "$1 のアプリ ビュー",
+    "prefix": "App "
+  },
+  {
+    "regex": "^Thought for (.+?)s$",
+    "replace": "$1 秒間思考",
+    "prefix": "Thou"
+  },
+  {
+    "regex": "^(.+?), always on\\.$",
+    "replace": "$1（常時オン）。",
+    "prefix": ""
+  },
+  {
+    "regex": "^(.+?) \\(write-in\\)$",
+    "replace": "$1（自由記述）",
+    "prefix": ""
+  },
+  {
+    "regex": "^Connected to (.+?)$",
+    "replace": "$1 に接続済み",
+    "prefix": "Conn"
+  },
+  {
+    "regex": "^Conversation (.+?)$",
+    "replace": "会話 $1",
+    "prefix": "Conv"
+  },
+  {
+    "regex": "^Send all \\((.+?)\\)$",
+    "replace": "すべて送信（$1）",
+    "prefix": "Send"
+  },
+  {
+    "regex": "^Searching as (.+?)$",
+    "replace": "$1 として検索中",
+    "prefix": "Sear"
+  },
+  {
+    "regex": "^Voice speed, (.+?)$",
+    "replace": "音声の速度、$1",
+    "prefix": "Voic"
+  },
+  {
+    "regex": "^Always allow (.+?)$",
+    "replace": "$1 を常に許可",
+    "prefix": "Alwa"
+  },
+  {
+    "regex": "^Copy (.+?) command$",
+    "replace": "$1 コマンドをコピー",
+    "prefix": "Copy"
+  },
+  {
+    "regex": "^Mute mic \\((.+?)\\)$",
+    "replace": "マイクをミュート（$1）",
+    "prefix": "Mute"
+  },
+  {
+    "regex": "^(.+?) is minimized$",
+    "replace": "$1 は最小化されています",
+    "prefix": ""
+  },
+  {
+    "regex": "^Move (.+?) earlier$",
+    "replace": "$1 を前に移動",
+    "prefix": "Move"
+  },
+  {
+    "regex": "^Send Message (.+?)$",
+    "replace": "メッセージを送信（$1）",
+    "prefix": "Send"
+  },
+  {
+    "regex": "^Installed in (.+?)$",
+    "replace": "$1 にインストール済み",
+    "prefix": "Inst"
+  },
+  {
+    "regex": "^Message from (.+?)$",
+    "replace": "$1 からのメッセージ",
+    "prefix": "Mess"
+  },
+  {
+    "regex": "^(.+?) is offline\\.$",
+    "replace": "$1 はオフラインです。",
+    "prefix": ""
+  },
+  {
+    "regex": "^Your (.+?) setting$",
+    "replace": "$1 の設定",
+    "prefix": "Your"
+  },
+  {
+    "regex": "^Show all \\((.+?)\\)$",
+    "replace": "すべて表示（$1）",
+    "prefix": "Show"
+  },
+  {
+    "regex": "^Adding\\.\\.\\. (.+?)$",
+    "replace": "「$1」を追加しています…",
+    "prefix": "Addi"
+  },
+  {
+    "regex": "^Voice Speed, (.+?)$",
+    "replace": "音声の速度、$1",
+    "prefix": "Voic"
+  },
+  {
+    "regex": "^Select (.+?) Theme$",
+    "replace": "$1 のテーマを選択",
+    "prefix": "Sele"
+  },
+  {
+    "regex": "^(.+?) \\(Disabled\\)$",
+    "replace": "$1（無効）",
+    "prefix": ""
+  },
+  {
+    "regex": "^Environment: (.+?)$",
+    "replace": "環境: $1",
+    "prefix": "Envi"
+  },
+  {
+    "regex": "^Comment \\((.+?)\\)$",
+    "replace": "コメント（$1）",
+    "prefix": "Comm"
+  },
+  {
+    "regex": "^Agent note: (.+?)$",
+    "replace": "エージェントのメモ: $1",
+    "prefix": "Agen"
+  },
+  {
+    "regex": "^See all \\((.+?)\\)$",
+    "replace": "すべて表示（$1）",
+    "prefix": "See "
+  },
+  {
+    "regex": "^Revoke all: (.+?)$",
+    "replace": "すべて取り消す: $1",
+    "prefix": "Revo"
+  },
+  {
+    "regex": "^Live tab of (.+?)$",
+    "replace": "$1 のライブ タブ",
+    "prefix": "Live"
+  },
+  {
+    "regex": "^Pushed to (.+?)\\.$",
+    "replace": "$1 にプッシュしました。",
+    "prefix": "Push"
+  },
+  {
+    "regex": "^Modified in (.+?)$",
+    "replace": "$1 で変更済み",
+    "prefix": "Modi"
+  },
+  {
+    "regex": "^Voice mode, (.+?)$",
+    "replace": "音声モード、$1",
+    "prefix": "Voic"
+  },
+  {
+    "regex": "^Started \"(.+?)\"\\.$",
+    "replace": "「$1」を開始しました",
+    "prefix": "Star"
+  },
+  {
+    "regex": "^SSH config: (.+?)$",
+    "replace": "SSH 設定: $1",
+    "prefix": "SSH "
+  },
+  {
+    "regex": "^Open (.+?) link\\?$",
+    "replace": "$1 リンクを開きますか？",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^(.+?) \\(Default\\)$",
+    "replace": "$1（デフォルト）",
+    "prefix": ""
+  },
+  {
+    "regex": "^Interrupted (.+?)$",
+    "replace": "中断: $1",
+    "prefix": "Inte"
+  },
+  {
+    "regex": "^Detached at (.+?)$",
+    "replace": "デタッチ: $1",
+    "prefix": "Deta"
+  },
+  {
+    "regex": "^No (.+?) projects$",
+    "replace": "$1 プロジェクトはありません",
+    "prefix": ""
+  },
+  {
+    "regex": "^(.+?) \\(default\\)$",
+    "replace": "$1（デフォルト）",
+    "prefix": ""
+  },
+  {
+    "regex": "^Answered: “(.+?)”$",
+    "replace": "回答: 「$1」",
+    "prefix": "Answ"
+  },
+  {
+    "regex": "^Deleted \"(.+?)\"\\.$",
+    "replace": "「$1」を削除しました",
+    "prefix": "Dele"
+  },
+  {
+    "regex": "^Never allow (.+?)$",
+    "replace": "$1 を常に許可しない",
+    "prefix": "Neve"
+  },
+  {
+    "regex": "^(.+?)\\. Hide plan$",
+    "replace": "$1。プランを非表示",
+    "prefix": ""
+  },
+  {
+    "regex": "^Go to slide (.+?)$",
+    "replace": "スライド $1 へ移動",
+    "prefix": "Go t"
+  },
+  {
+    "regex": "^Running for (.+?)$",
+    "replace": "稼働時間: $1",
+    "prefix": "Runn"
+  },
+  {
+    "regex": "^(.+?)\\. Show plan$",
+    "replace": "$1。プランを表示",
+    "prefix": ""
+  },
+  {
+    "regex": "^Forked from (.+?)$",
+    "replace": "フォーク元: $1",
+    "prefix": "Fork"
+  },
+  {
+    "regex": "^Welcome to (.+?)!$",
+    "replace": "$1 へようこそ！",
+    "prefix": "Welc"
+  },
+  {
+    "regex": "^Back (.+?)s \\(←\\)$",
+    "replace": "$1 秒戻る（←）",
+    "prefix": "Back"
+  },
+  {
+    "regex": "^Enabled \"(.+?)\"\\.$",
+    "replace": "「$1」を有効にしました",
+    "prefix": "Enab"
+  },
+  {
+    "regex": "^Add & apply (.+?)$",
+    "replace": "「$1」を追加して適用",
+    "prefix": "Add "
+  },
+  {
+    "regex": "^See less in (.+?)$",
+    "replace": "「$1」の一部を表示",
+    "prefix": "See "
+  },
+  {
+    "regex": "^Details for (.+?)$",
+    "replace": "$1 の詳細",
+    "prefix": "Deta"
+  },
+  {
+    "regex": "^Navigate to (.+?)$",
+    "replace": "$1 に移動",
+    "prefix": "Navi"
+  },
+  {
+    "regex": "^Project ID: (.+?)$",
+    "replace": "プロジェクト ID: $1",
+    "prefix": "Proj"
+  },
+  {
+    "regex": "^Included by (.+?)$",
+    "replace": "$1 に記載",
+    "prefix": "Incl"
+  },
+  {
+    "regex": "^Checkpoint #(.+?)$",
+    "replace": "チェックポイント #$1",
+    "prefix": "Chec"
+  },
+  {
+    "regex": "^See more in (.+?)$",
+    "replace": "「$1」をもっと見る",
+    "prefix": "See "
+  },
+  {
+    "regex": "^(.+?), Installing$",
+    "replace": "$1、インストール中",
+    "prefix": ""
+  },
+  {
+    "regex": "^(.+?) · Connected$",
+    "replace": "$1 · 接続済み",
+    "prefix": ""
+  },
+  {
+    "regex": "^Run failed: (.+?)$",
+    "replace": "実行に失敗しました: $1",
+    "prefix": "Run "
+  },
+  {
+    "regex": "^New (.+?) Project$",
+    "replace": "新しい $1 プロジェクト",
+    "prefix": "New "
+  },
+  {
+    "regex": "^Page title: (.+?)$",
+    "replace": "ページ タイトル: $1",
+    "prefix": "Page"
+  },
+  {
+    "regex": "^(.+?), Installed$",
+    "replace": "$1、インストール済み",
+    "prefix": ""
+  },
+  {
+    "regex": "^Disconnect (.+?)$",
+    "replace": "$1 の接続を解除",
+    "prefix": "Disc"
+  },
+  {
+    "regex": "^Plugins in (.+?)$",
+    "replace": "「$1」のプラグイン",
+    "prefix": "Plug"
+  },
+  {
+    "regex": "^Your plan: (.+?)$",
+    "replace": "現在のプラン: $1",
+    "prefix": "Your"
+  },
+  {
+    "regex": "^(.+?), read-only$",
+    "replace": "$1（読み取り専用）",
+    "prefix": ""
+  },
+  {
+    "regex": "^Open (.+?) panel$",
+    "replace": "$1 パネルを開く",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^Models for (.+?)$",
+    "replace": "$1 用のモデル",
+    "prefix": "Mode"
+  },
+  {
+    "regex": "^Moved (.+?) down$",
+    "replace": "「$1」を下に移動しました",
+    "prefix": "Move"
+  },
+  {
+    "regex": "^Managed by (.+?)$",
+    "replace": "$1 によって管理",
+    "prefix": "Mana"
+  },
+  {
+    "regex": "^Sign in to (.+?)$",
+    "replace": "$1 にログイン",
+    "prefix": "Sign"
+  },
+  {
+    "regex": "^Signed in: (.+?)$",
+    "replace": "ログインしました: $1",
+    "prefix": "Sign"
+  },
+  {
+    "regex": "^Welcome to (.+?)$",
+    "replace": "$1 へようこそ",
+    "prefix": "Welc"
+  },
+  {
+    "regex": "^Worked for (.+?)$",
+    "replace": "$1 作業しました",
+    "prefix": "Work"
+  },
+  {
+    "regex": "^(.+?) \\(latest\\)$",
+    "replace": "$1（最新）",
+    "prefix": ""
+  },
+  {
+    "regex": "^Resolved \"(.+?)\"$",
+    "replace": "「$1」を解決済みにしました",
+    "prefix": "Reso"
+  },
+  {
+    "regex": "^MCP error: (.+?)$",
+    "replace": "MCP エラー: $1",
+    "prefix": "MCP "
+  },
+  {
+    "regex": "^Secret for (.+?)$",
+    "replace": "$1 のシークレット",
+    "prefix": "Secr"
+  },
+  {
+    "regex": "^Move (.+?) later$",
+    "replace": "$1 を後ろに移動",
+    "prefix": "Move"
+  },
+  {
+    "regex": "^Open (.+?) skill$",
+    "replace": "スキル「$1」を開く",
+    "prefix": "Open"
+  },
+  {
+    "regex": "^Allowed in (.+?)$",
+    "replace": "$1 で許可",
+    "prefix": "Allo"
+  },
+  {
+    "regex": "^Add bundle (.+?)$",
+    "replace": "バンドル「$1」を追加",
+    "prefix": "Add "
+  },
+  {
+    "regex": "^Working · (.+?)s$",
+    "replace": "処理中 · $1 秒",
+    "prefix": "Work"
+  },
+  {
+    "regex": "^Settings - (.+?)$",
+    "replace": "設定 - $1",
+    "prefix": "Sett"
+  },
+  {
+    "regex": "^Automation (.+?)$",
+    "replace": "オートメーション $1",
+    "prefix": "Auto"
+  },
+  {
+    "regex": "^Assistant: (.+?)$",
+    "replace": "アシスタント: $1",
+    "prefix": "Assi"
+  },
+  {
+    "regex": "^(.+?) is offline$",
+    "replace": "$1 はオフラインです",
+    "prefix": ""
+  },
+  {
+    "regex": "^Live chat, (.+?)$",
+    "replace": "ライブチャット、$1",
+    "prefix": "Live"
+  },
+  {
+    "regex": "^Waiting on (.+?)$",
+    "replace": "待機中: $1",
+    "prefix": "Wait"
+  },
+  {
+    "regex": "^Clone from (.+?)$",
+    "replace": "$1 からクローン",
+    "prefix": "Clon"
+  },
+  {
+    "regex": "^Invited by (.+?)$",
+    "replace": "$1 からの招待",
+    "prefix": "Invi"
+  },
+  {
+    "regex": "^Uploading (.+?)…$",
+    "replace": "$1 をアップロードしています…",
+    "prefix": "Uplo"
+  },
+  {
+    "regex": "^Searching (.+?)$",
+    "replace": "$1 を検索中",
+    "prefix": "Sear"
+  },
+  {
+    "regex": "^Error ID: (.+?)$",
+    "replace": "エラー ID: $1",
+    "prefix": "Erro"
+  },
+  {
+    "regex": "^Switch to (.+?)$",
+    "replace": "$1 に切り替え",
+    "prefix": "Swit"
+  },
+  {
+    "regex": "^Configure (.+?)$",
+    "replace": "$1 を設定",
+    "prefix": "Conf"
+  },
+  {
+    "regex": "^Reconnect (.+?)$",
+    "replace": "$1 に再接続",
+    "prefix": "Reco"
+  },
+  {
+    "regex": "^Location: (.+?)$",
+    "replace": "ロケーション: $1",
+    "prefix": "Loca"
+  },
+  {
+    "regex": "^Used for: (.+?)$",
+    "replace": "使用先: $1",
+    "prefix": "Used"
+  },
+  {
+    "regex": "^Label for (.+?)$",
+    "replace": "$1 のラベル",
+    "prefix": "Labe"
+  },
+  {
+    "regex": "^UI Plugin (.+?)$",
+    "replace": "UI プラグイン $1",
+    "prefix": "UI P"
+  },
+  {
+    "regex": "^Plugins · (.+?)$",
+    "replace": "プラグイン · $1",
+    "prefix": "Plug"
+  },
+  {
+    "regex": "^Snoozed \"(.+?)\"$",
+    "replace": "「$1」をスヌーズしました",
+    "prefix": "Snoo"
+  },
+  {
+    "regex": "^(.+?), Disabled$",
+    "replace": "$1、無効",
+    "prefix": ""
+  },
+  {
+    "regex": "^Send now: (.+?)$",
+    "replace": "今すぐ送信: $1",
+    "prefix": "Send"
+  },
+  {
+    "regex": "^(.+?) · Expired$",
+    "replace": "$1 · 期限切れ",
+    "prefix": ""
+  },
+  {
+    "regex": "^Resets in (.+?)$",
+    "replace": "$1後にリセット",
+    "prefix": "Rese"
+  },
+  {
+    "regex": "^Show (.+?) More$",
+    "replace": "さらに $1 件を表示",
+    "prefix": "Show"
+  },
+  {
+    "regex": "^(.+?) installed$",
+    "replace": "「$1」をインストールしました",
+    "prefix": ""
+  },
+  {
+    "regex": "^Triggered (.+?)$",
+    "replace": "$1 にトリガー",
+    "prefix": "Trig"
+  },
+  {
+    "regex": "^Uploading (.+?)$",
+    "replace": "$1 をアップロードしています",
+    "prefix": "Uplo"
+  },
+  {
+    "regex": "^Messaging (.+?)$",
+    "replace": "$1へメッセージ送信中…",
+    "prefix": "Mess"
+  },
+  {
+    "regex": "^(.+?), Offline$",
+    "replace": "$1、オフライン",
+    "prefix": ""
+  },
+  {
+    "regex": "^Rejected (.+?)$",
+    "replace": "拒否: $1",
+    "prefix": "Reje"
+  },
+  {
+    "regex": "^Reorder: (.+?)$",
+    "replace": "並べ替え: $1",
+    "prefix": "Reor"
+  },
+  {
+    "regex": "^(.+?) · paused$",
+    "replace": "$1 · 一時停止中",
+    "prefix": ""
+  },
+  {
+    "regex": "^Canceled (.+?)$",
+    "replace": "キャンセル: $1",
+    "prefix": "Canc"
+  },
+  {
+    "regex": "^Download (.+?)$",
+    "replace": "$1 をダウンロード",
+    "prefix": "Down"
+  },
+  {
+    "regex": "^Moved (.+?) up$",
+    "replace": "「$1」を上に移動しました",
+    "prefix": "Move"
+  },
+  {
+    "regex": "^(.+?), Blocked$",
+    "replace": "$1、ブロック済み",
+    "prefix": ""
+  },
+  {
+    "regex": "^Command: (.+?)$",
+    "replace": "コマンド: $1",
+    "prefix": "Comm"
+  },
+  {
+    "regex": "^Dismiss: (.+?)$",
+    "replace": "閉じる: $1",
+    "prefix": "Dism"
+  },
+  {
+    "regex": "^Starting (.+?)$",
+    "replace": "$1 を起動しています…",
+    "prefix": "Star"
+  },
+  {
+    "regex": "^Enabling (.+?)$",
+    "replace": "「$1」を有効にしています",
+    "prefix": "Enab"
+  },
+  {
+    "regex": "^Forward (.+?)s$",
+    "replace": "$1 秒進む",
+    "prefix": "Forw"
+  },
+  {
+    "regex": "^Running: (.+?)$",
+    "replace": "実行中: $1",
+    "prefix": "Runn"
+  },
+  {
+    "regex": "^Messaged (.+?)$",
+    "replace": "$1へメッセージ送信済み",
+    "prefix": "Mess"
+  },
+  {
+    "regex": "^Payload: (.+?)$",
+    "replace": "ペイロード: $1",
+    "prefix": "Payl"
+  },
+  {
+    "regex": "^Handler #(.+?)$",
+    "replace": "ハンドラ #$1",
+    "prefix": "Hand"
+  },
+  {
+    "regex": "^Pressing (.+?)$",
+    "replace": "$1 キーを押下中",
+    "prefix": "Pres"
+  },
+  {
+    "regex": "^Zipping (.+?)…$",
+    "replace": "$1 を ZIP 圧縮しています…",
+    "prefix": "Zipp"
+  },
+  {
+    "regex": "^Project: (.+?)$",
+    "replace": "プロジェクト: $1",
+    "prefix": "Proj"
+  },
+  {
+    "regex": "^example:\n(.+?)$",
+    "replace": "例:\n$1",
+    "prefix": "exam"
+  },
+  {
+    "regex": "^Blocked: (.+?)$",
+    "replace": "ブロック済み: $1",
+    "prefix": "Bloc"
+  },
+  {
+    "regex": "^Domains: (.+?)$",
+    "replace": "ドメイン: $1",
+    "prefix": "Doma"
+  },
+  {
+    "regex": "^Run (.+?) now$",
+    "replace": "「$1」を今すぐ実行",
+    "prefix": "Run "
+  },
+  {
+    "regex": "^Search (.+?)…$",
+    "replace": "$1 内を検索…",
+    "prefix": "Sear"
+  }
+]

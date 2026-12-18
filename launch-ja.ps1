@@ -1,0 +1,51 @@
+﻿param(
+    [int]$Port = 9222,
+    [string]$AntigravityPath = "$env:LOCALAPPDATA\Programs\antigravity\Antigravity.exe"
+)
+
+$ErrorActionPreference = "Stop"
+$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+$DaemonPath = Join-Path $ScriptDir "daemon.mjs"
+
+if (-not (Test-Path $AntigravityPath)) {
+    Write-Host "[エラー] Antigravity.exe が見つかりません: $AntigravityPath" -ForegroundColor Red
+    Write-Host "引数 -AntigravityPath でパスを指定してください。"
+    exit 1
+}
+
+if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
+    Write-Host "[エラー] Node.js (v22以上) が見つかりません。PATH を確認してください。" -ForegroundColor Red
+    exit 1
+}
+
+function Test-CdpPort {
+    param([int]$TargetPort)
+    try {
+        $resp = Invoke-WebRequest -Uri "http://127.0.0.1:$TargetPort/json/list" -TimeoutSec 2 -UseBasicParsing
+        return ($resp.StatusCode -eq 200)
+    } catch {
+        return $false
+    }
+}
+
+$running = Get-Process -Name "Antigravity" -ErrorAction SilentlyContinue
+$cdpReady = Test-CdpPort -TargetPort $Port
+
+if ($cdpReady) {
+    Write-Host "[情報] ポート $Port で起動中の Antigravity に接続します。" -ForegroundColor Cyan
+} elseif ($running) {
+    Write-Host "[注意] Antigravity がすでに通常モードで起動しています。" -ForegroundColor Yellow
+    Write-Host "       非侵入型日本語化を有効にするには、一度 Antigravity を完全に終了してから"
+    Write-Host "       このランチャー（launch-ja.bat）から起動してください。"
+    exit 1
+} else {
+    Write-Host "[起動] Antigravity を日本語化モード（CDP: 127.0.0.1:$Port）で起動します..." -ForegroundColor Green
+    Start-Process -FilePath $AntigravityPath -ArgumentList @(
+        "--remote-debugging-port=$Port",
+        "--remote-debugging-address=127.0.0.1"
+    )
+}
+
+Write-Host "[起動] 日本語化デーモンを起動します（Antigravity を閉じると自動終了します）..." -ForegroundColor Green
+Write-Host "       アプリ内で [Alt + Shift + J] を押すと日本語 / 英語を即時切替できます。" -ForegroundColor DarkGray
+& node $DaemonPath --port $Port

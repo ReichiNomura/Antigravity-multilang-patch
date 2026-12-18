@@ -4,7 +4,7 @@ Google Antigravity デスクトップアプリ（Electron 版）の UI を、**�
 
 ## 特徴
 
-- **ハイブリッド網羅翻訳（v2.0）**：Antigravity 本体に同梱されている公式 i18n 日本語カタログ（約 6,957 件）を自動適用し、公式未翻訳分（`dict/i18n-overrides.json`）およびカタログ外ハードコード文言（`dict/ja.json`）で補完します。
+- **ハイブリッド網羅翻訳**：Antigravity 本体に同梱されている公式 i18n 日本語カタログ（約 6,957 件）を自動適用し、公式未翻訳分（`dict/i18n-overrides.json`）およびカタログ外ハードコード文言（`dict/ja.json`）で補完します。
 - **本体無改変（非侵入型）**：`app.asar` や実行ファイルを変更しないため、Antigravity の自動アップデートで日本語化が消えません。
 - **外部パッケージ依存ゼロ**：Node.js（v22+）標準の `WebSocket` / `fetch` のみで動作します。
 - **安全な除外フィルタ**：コードブロック（`pre`, `code`, Monaco エディタ）、ターミナル（xterm）、入力欄は翻訳対象から除外します。
@@ -33,4 +33,4 @@ Google Antigravity デスクトップアプリ（Electron 版）の UI を、**�
 
 ## アンインストール
 
-アプリ本体を一切変更していないため、このフォルダ（`c:\Users\vyb10\WORK\Antigravity-ja-patch`）を削除するだけで完全に元に戻ります。
+アプリ本体を一切変更していないため、このフォルダ（`Antigravity-ja-patch`）を削除するだけで完全に元に戻ります。

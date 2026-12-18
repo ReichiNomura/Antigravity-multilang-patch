@@ -34,6 +34,8 @@ const SUPPORTED_LANGS = {
     catalogCandidates: ['ko', 'ko-KR', 'ko-kr'],
   },
 };
+const LANG_ORDER = Object.keys(SUPPORTED_LANGS);
+const LANG_BINDING_NAME = '__antigravitySetLang';
 
 const args = process.argv.slice(2);
 function getArgValue(flag, fallback) {
@@ -56,9 +58,18 @@ function readConfigLang() {
   return null;
 }
 
+function saveConfigLang(lang) {
+  try {
+    const json = JSON.stringify({ lang }, null, 2) + '\n';
+    fs.writeFileSync(CONFIG_PATH, json, 'utf8');
+  } catch (err) {
+    log(`config.json 保存エラー: ${err.message}`);
+  }
+}
+
 const PORT = Number(getArgValue('--port', '9222'));
 const CLI_LANG = getArgValue('--lang', '');
-const LANG = (CLI_LANG && SUPPORTED_LANGS[CLI_LANG]) ? CLI_LANG : (readConfigLang() || 'ja');
+let LANG = (CLI_LANG && SUPPORTED_LANGS[CLI_LANG]) ? CLI_LANG : (readConfigLang() || 'ja');
 const MODE_COLLECT = args.includes('--collect');
 const MODE_ONCE = args.includes('--once');
 const POLL_INTERVAL_MS = 1500;
@@ -159,14 +170,16 @@ try {
 }
 
 class CdpSession {
-  constructor(target) {
+  constructor(target, onBindingCall) {
     this.id = target.id;
     this.title = target.title || target.url || target.id;
     this.wsUrl = target.webSocketDebuggerUrl;
+    this.onBindingCall = onBindingCall;
     this.ws = null;
     this.msgId = 1;
     this.pending = new Map();
     this.closed = false;
+    this.bindingRegistered = false;
   }
 
   connect() {
@@ -197,6 +210,12 @@ class CdpSession {
             this.pending.delete(data.id);
             if (data.error) rej(new Error(data.error.message || 'CDP error'));
             else res(data.result);
+          } else if (
+            data.method === 'Runtime.bindingCalled' &&
+            data.params?.name === LANG_BINDING_NAME &&
+            typeof this.onBindingCall === 'function'
+          ) {
+            this.onBindingCall(data.params.payload);
           }
         } catch {
           // Ignore malformed CDP message
@@ -226,6 +245,11 @@ class CdpSession {
 
   async inject(scriptSource) {
     await this.send('Page.enable').catch(() => {});
+    if (!this.bindingRegistered) {
+      await this.send('Runtime.enable').catch(() => {});
+      await this.send('Runtime.addBinding', { name: LANG_BINDING_NAME }).catch(() => {});
+      this.bindingRegistered = true;
+    }
     await this.send('Page.addScriptToEvaluateOnNewDocument', { source: scriptSource }).catch(() => {});
     await this.send('Runtime.evaluate', {
       expression: scriptSource,
@@ -278,6 +302,40 @@ function isTargetEligible(target) {
   return false;
 }
 
+let switchingLang = false;
+
+async function handleLanguageBinding(payload) {
+  if (switchingLang) return;
+  const requested = typeof payload === 'string' ? payload.trim() : '';
+  let nextLang = '';
+  if (requested === 'cycle') {
+    const idx = LANG_ORDER.indexOf(LANG);
+    nextLang = LANG_ORDER[(idx + 1) % LANG_ORDER.length];
+  } else if (SUPPORTED_LANGS[requested]) {
+    nextLang = requested;
+  } else {
+    return;
+  }
+  if (nextLang === LANG) return;
+
+  switchingLang = true;
+  const prevLang = LANG;
+  try {
+    LANG = nextLang;
+    currentScript = buildInjectSource();
+    saveConfigLang(LANG);
+    log(`言語を切り替えました: ${prevLang} -> ${LANG} (${SUPPORTED_LANGS[LANG].label})`);
+    for (const session of sessions.values()) {
+      await session.inject(currentScript).catch(() => {});
+    }
+  } catch (err) {
+    LANG = prevLang;
+    log(`言語切替エラー (${nextLang}): ${err.message}`);
+  } finally {
+    switchingLang = false;
+  }
+}
+
 async function fetchTargets() {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 2000);
@@ -326,7 +384,7 @@ async function syncTargets() {
   // Attach to new targets
   for (const target of eligible) {
     if (sessions.has(target.id)) continue;
-    const session = new CdpSession(target);
+    const session = new CdpSession(target, handleLanguageBinding);
     try {
       await session.connect();
       await session.inject(currentScript);

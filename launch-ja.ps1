@@ -89,6 +89,6 @@ if ($cdpReady) {
 }
 
 Write-Host "[起動] 多言語化デーモンを起動します (lang: $Lang / Antigravity を閉じると自動終了します)..." -ForegroundColor Green
-Write-Host "       アプリ内で [Alt + Shift + J] を押すと翻訳 / 英語を即時切替できます。" -ForegroundColor DarkGray
+Write-Host "       アプリ内で [Alt + Shift + J] で選択言語 / 英語切替、[Alt + Shift + L] で言語ループ切替ができます。" -ForegroundColor DarkGray
 Write-Host "       言語を変更したい場合は select-lang.bat を実行してください。" -ForegroundColor DarkGray
 & node $DaemonPath --port $Port --lang $Lang

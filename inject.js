@@ -10,7 +10,8 @@
  *  3. Translates DOM text nodes & placeholder/title/aria-label attributes with
  *     MutationObserver while safely skipping code blocks, editors, and terminals.
  *
- * Toggle Japanese / English at any time with: Alt + Shift + J
+ * Toggle translated / English at any time with: Alt + Shift + J
+ * Cycle languages (ja -> zh-CN -> zh-TW -> ko) with: Alt + Shift + L
  */
 (function initAntigravityJaPatch(dictPayload, overridesPayload, langPayload) {
   'use strict';
@@ -18,7 +19,7 @@
   const GLOBAL_KEY = '__ANTIGRAVITY_JA_PATCH__';
   const STORAGE_KEY = 'antigravity_ja_patch_enabled';
 
-  const PATCH_VERSION = '2.2.0';
+  const PATCH_VERSION = '2.3.0';
 
   // If already initialized with current version, hot-update dictionaries and re-apply
   if (
@@ -69,6 +70,7 @@
   let catalogLoaded = false;
   let enabled = true;
   let activeLang = (langPayload && typeof langPayload.lang === 'string') ? langPayload.lang : 'ja';
+  let activeLangLabel = (langPayload && typeof langPayload.label === 'string') ? langPayload.label : activeLang;
   let catalogCandidates = (langPayload && Array.isArray(langPayload.catalogCandidates) && langPayload.catalogCandidates.length > 0)
     ? langPayload.catalogCandidates
     : [activeLang];
@@ -509,8 +511,8 @@
     if (!silent) {
       showToast(
         enabled
-          ? 'Antigravity UI: 日本語 (Alt+Shift+J で切替)'
-          : 'Antigravity UI: English (Alt+Shift+J / Reload for full English)'
+          ? `Antigravity UI: ${activeLangLabel} (Alt+Shift+J: EN / Alt+Shift+L: Lang)`
+          : 'Antigravity UI: English (Alt+Shift+J: Restore / Alt+Shift+L: Lang)'
       );
     }
   }
@@ -525,7 +527,7 @@
         text.length >= 2 &&
         text.length <= 240 &&
         /[A-Za-z]/.test(text) &&
-        !/[\u3040-\u30ff\u4e00-\u9fff]/.test(text) &&
+        !/[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(text) &&
         !exactMap.has(text) &&
         translateString(text) === null
       ) {
@@ -590,9 +592,20 @@
   window.addEventListener(
     'keydown',
     (e) => {
-      if (e.altKey && e.shiftKey && (e.key === 'J' || e.key === 'j' || e.code === 'KeyJ')) {
+      if (!e.altKey || !e.shiftKey) return;
+      if (e.key === 'J' || e.key === 'j' || e.code === 'KeyJ') {
         e.preventDefault();
         setEnabled(!enabled, false);
+      } else if (e.key === 'L' || e.key === 'l' || e.code === 'KeyL') {
+        e.preventDefault();
+        if (!enabled) {
+          setEnabled(true, true);
+        }
+        if (typeof window.__antigravitySetLang === 'function') {
+          window.__antigravitySetLang('cycle');
+        } else {
+          showToast('Language cycle requires daemon connection (launch-ja.bat)');
+        }
       }
     },
     true
@@ -628,6 +641,7 @@
       let langChanged = false;
       if (nextLangPayload && typeof nextLangPayload.lang === 'string' && nextLangPayload.lang !== activeLang) {
         activeLang = nextLangPayload.lang;
+        activeLangLabel = typeof nextLangPayload.label === 'string' ? nextLangPayload.label : activeLang;
         catalogCandidates = (Array.isArray(nextLangPayload.catalogCandidates) && nextLangPayload.catalogCandidates.length > 0)
           ? nextLangPayload.catalogCandidates
           : [activeLang];
@@ -641,6 +655,15 @@
       }
       syncBuiltInCatalogs();
       if (enabled && document.body) walkAndTranslate(document.body);
+      if (langChanged) {
+        enabled = true;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, 'true');
+        } catch {
+          // Ignore storage errors
+        }
+        showToast(`Antigravity UI: ${activeLangLabel} (${activeLang}) — saved as default`);
+      }
     },
     collectUntranslated,
   };

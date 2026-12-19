@@ -10,15 +10,16 @@
  *  3. Translates DOM text nodes & placeholder/title/aria-label attributes with
  *     MutationObserver while safely skipping code blocks, editors, and terminals.
  *
- * Toggle Japanese / English at any time with: Alt + Shift + J
+ * Toggle translated / English at any time with: Alt + Shift + J
+ * Language selection is changed via select-lang.bat (Change Language shortcut).
  */
-(function initAntigravityJaPatch(dictPayload, overridesPayload) {
+(function initAntigravityJaPatch(dictPayload, overridesPayload, langPayload) {
   'use strict';
 
   const GLOBAL_KEY = '__ANTIGRAVITY_JA_PATCH__';
   const STORAGE_KEY = 'antigravity_ja_patch_enabled';
 
-  const PATCH_VERSION = '2.1.0';
+  const PATCH_VERSION = '2.5.0';
 
   // If already initialized with current version, hot-update dictionaries and re-apply
   if (
@@ -26,8 +27,17 @@
     window[GLOBAL_KEY].version === PATCH_VERSION &&
     typeof window[GLOBAL_KEY].updateDictionary === 'function'
   ) {
-    window[GLOBAL_KEY].updateDictionary(dictPayload, overridesPayload);
+    window[GLOBAL_KEY].updateDictionary(dictPayload, overridesPayload, langPayload);
     return;
+  }
+
+  // Clean up previous version listeners/observer before re-initializing
+  if (window[GLOBAL_KEY] && typeof window[GLOBAL_KEY].destroy === 'function') {
+    try {
+      window[GLOBAL_KEY].destroy();
+    } catch {
+      // Ignore cleanup errors
+    }
   }
 
   const SKIP_TAGS = new Set([
@@ -68,6 +78,11 @@
   let i18nOverrides = {};
   let catalogLoaded = false;
   let enabled = true;
+  let activeLang = (langPayload && typeof langPayload.lang === 'string') ? langPayload.lang : 'ja';
+  let activeLangLabel = (langPayload && typeof langPayload.label === 'string') ? langPayload.label : activeLang;
+  let catalogCandidates = (langPayload && Array.isArray(langPayload.catalogCandidates) && langPayload.catalogCandidates.length > 0)
+    ? langPayload.catalogCandidates
+    : [activeLang];
 
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
@@ -199,63 +214,55 @@
     }
   }
 
-  function toJaCatalogUrl(urlStr) {
-    const u = new URL(urlStr, window.location.href);
-    u.pathname = u.pathname.replace(/\/i18n\/en\.json$/i, '/i18n/ja.json');
-    return u.toString();
-  }
-
-  // Hook window.fetch before Antigravity's main.js loads /i18n/en.json
-  if (origFetch) {
-    window.fetch = async function patchedFetch(input, init) {
-      const urlStr = typeof input === 'string' ? input : input?.url;
-      if (enabled && isEnCatalogUrl(urlStr)) {
-        try {
-          const jaUrl = toJaCatalogUrl(urlStr);
-          const [enResp, jaResp] = await Promise.all([
-            origFetch(input, init),
-            origFetch(jaUrl, { credentials: 'same-origin' }).catch(() => null),
-          ]);
-
-          const enCT = enResp?.headers?.get('content-type') || '';
-          const jaCT = jaResp?.headers?.get('content-type') || '';
-          if (enResp && enResp.ok && jaResp && jaResp.ok && enCT.includes('json') && jaCT.includes('json')) {
-            const [enCatalog, jaCatalog] = await Promise.all([
-              enResp.clone().json(),
-              jaResp.json(),
-            ]);
-            const merged = mergeCatalogs(enCatalog, jaCatalog);
-            populateCatalogExactMap(enCatalog, merged);
-            return new Response(JSON.stringify(merged), {
-              status: 200,
-              statusText: 'OK',
-              headers: { 'Content-Type': 'application/json; charset=utf-8' },
-            });
-          }
-          return enResp;
-        } catch {
-          return origFetch(input, init);
-        }
+  function toLocaleCatalogUrls(urlStr) {
+    const urls = [];
+    for (const code of catalogCandidates) {
+      try {
+        const u = new URL(urlStr, window.location.href);
+        u.pathname = u.pathname.replace(/\/i18n\/en\.json$/i, `/i18n/${code}.json`);
+        urls.push(u.toString());
+      } catch {
+        // Ignore invalid candidate
       }
-      return origFetch(input, init);
-    };
+    }
+    return urls;
   }
 
-  // For already-loaded windows (hot-injection), fetch built-in catalogs in background
+  async function fetchFirstAvailableCatalog(urlList) {
+    for (const url of urlList) {
+      try {
+        const resp = await origFetch(url, { credentials: 'same-origin' });
+        const ct = resp?.headers?.get('content-type') || '';
+        if (resp && resp.ok && ct.includes('json')) {
+          return resp;
+        }
+      } catch {
+        // Try next candidate
+      }
+    }
+    return null;
+  }
+
+  // Keep Antigravity's built-in /i18n/en.json untouched so Alt+Shift+J can
+  // cleanly restore English for ALL UI strings (including base UI) without reload.
+  // Built-in localized catalogs are loaded into catalogExactMap via syncBuiltInCatalogs().
+
+  // Fetch built-in catalogs in background and apply via DOM translation
   async function syncBuiltInCatalogs() {
     if (!origFetch) return;
     if (!/^https?:$/i.test(window.location.protocol)) return;
     try {
       const baseOrigin = window.location.origin;
-      const [enResp, jaResp] = await Promise.all([
+      const locUrls = catalogCandidates.map((code) => `${baseOrigin}/i18n/${code}.json`);
+      const [enResp, locResp] = await Promise.all([
         origFetch(`${baseOrigin}/i18n/en.json`, { credentials: 'same-origin' }),
-        origFetch(`${baseOrigin}/i18n/ja.json`, { credentials: 'same-origin' }),
+        fetchFirstAvailableCatalog(locUrls),
       ]);
-      const enCT = enResp.headers.get('content-type') || '';
-      const jaCT = jaResp.headers.get('content-type') || '';
-      if (!enResp.ok || !jaResp.ok || !enCT.includes('json') || !jaCT.includes('json')) return;
-      const [enCatalog, jaCatalog] = await Promise.all([enResp.json(), jaResp.json()]);
-      const merged = mergeCatalogs(enCatalog, jaCatalog);
+      const enCT = enResp?.headers?.get('content-type') || '';
+      const locCT = locResp?.headers?.get('content-type') || '';
+      if (!enResp.ok || !locResp || !locResp.ok || !enCT.includes('json') || !locCT.includes('json')) return;
+      const [enCatalog, locCatalog] = await Promise.all([enResp.json(), locResp.json()]);
+      const merged = mergeCatalogs(enCatalog, locCatalog);
       populateCatalogExactMap(enCatalog, merged);
       if (enabled && document.body) {
         walkAndTranslate(document.body);
@@ -482,8 +489,8 @@
     if (!silent) {
       showToast(
         enabled
-          ? 'Antigravity UI: 日本語 (Alt+Shift+J で切替)'
-          : 'Antigravity UI: English (Alt+Shift+J / Reload for full English)'
+          ? `Antigravity UI: ${activeLangLabel} (Alt+Shift+J: EN / Alt+Shift+L: Lang)`
+          : 'Antigravity UI: English (Alt+Shift+J: Restore / Alt+Shift+L: Lang)'
       );
     }
   }
@@ -498,7 +505,7 @@
         text.length >= 2 &&
         text.length <= 240 &&
         /[A-Za-z]/.test(text) &&
-        !/[\u3040-\u30ff\u4e00-\u9fff]/.test(text) &&
+        !/[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(text) &&
         !exactMap.has(text) &&
         translateString(text) === null
       ) {
@@ -560,16 +567,20 @@
     }
   }
 
-  window.addEventListener(
-    'keydown',
-    (e) => {
-      if (e.altKey && e.shiftKey && (e.key === 'J' || e.key === 'j' || e.code === 'KeyJ')) {
-        e.preventDefault();
-        setEnabled(!enabled, false);
+  function handleKeydown(e) {
+    if (!e.altKey || !e.shiftKey) return;
+    if (e.key === 'J' || e.key === 'j' || e.code === 'KeyJ') {
+      e.preventDefault();
+      const nextEnabled = !enabled;
+      if (typeof window.__antigravitySetLang === 'function') {
+        window.__antigravitySetLang(nextEnabled ? 'toggle:true' : 'toggle:false');
+      } else {
+        setEnabled(nextEnabled, false);
       }
-    },
-    true
-  );
+    }
+  }
+
+  window.addEventListener('keydown', handleKeydown, true);
 
   loadDictionary(dictPayload, overridesPayload);
 
@@ -586,6 +597,7 @@
     toggle: () => setEnabled(!enabled, false),
     getStats: () => ({
       version: PATCH_VERSION,
+      lang: activeLang,
       enabled,
       catalogLoaded,
       catalogExactCount: catalogExactMap.size,
@@ -596,16 +608,38 @@
       prefixBucketCount: prefixPatternBuckets.size,
       wildcardPatternCount: wildcardPatterns.length,
     }),
-    updateDictionary(nextPayload, nextOverrides) {
-      loadDictionary(nextPayload, nextOverrides);
-      if (!catalogLoaded) {
-        syncBuiltInCatalogs();
-      } else {
-        // Re-sync overrides into catalogExactMap
-        syncBuiltInCatalogs();
+    updateDictionary(nextPayload, nextOverrides, nextLangPayload) {
+      let langChanged = false;
+      if (nextLangPayload && typeof nextLangPayload.lang === 'string' && nextLangPayload.lang !== activeLang) {
+        activeLang = nextLangPayload.lang;
+        activeLangLabel = typeof nextLangPayload.label === 'string' ? nextLangPayload.label : activeLang;
+        catalogCandidates = (Array.isArray(nextLangPayload.catalogCandidates) && nextLangPayload.catalogCandidates.length > 0)
+          ? nextLangPayload.catalogCandidates
+          : [activeLang];
+        catalogExactMap = new Map();
+        catalogLoaded = false;
+        langChanged = true;
       }
-      if (document.body) walkAndTranslate(document.body);
+      loadDictionary(nextPayload, nextOverrides);
+      if (langChanged && document.body) {
+        restoreOriginal(document.body);
+      }
+      syncBuiltInCatalogs();
+      if (enabled && document.body) walkAndTranslate(document.body);
+      if (langChanged) {
+        enabled = true;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, 'true');
+        } catch {
+          // Ignore storage errors
+        }
+        showToast(`Antigravity UI: ${activeLangLabel} (${activeLang}) — saved as default`);
+      }
     },
     collectUntranslated,
+    destroy() {
+      observer.disconnect();
+      window.removeEventListener('keydown', handleKeydown, true);
+    },
   };
-})(__ANTIGRAVITY_JA_DICT__, __ANTIGRAVITY_JA_OVERRIDES__);
+})(__ANTIGRAVITY_JA_DICT__, __ANTIGRAVITY_JA_OVERRIDES__, __ANTIGRAVITY_JA_LANG__);

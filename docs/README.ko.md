@@ -1,6 +1,6 @@
 # Antigravity Desktop App 다국어 패치 (비침습 CDP 방식)
 
-[日本語](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | **한국어**
+[日本語](../README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | **한국어**
 
 앱 본체 파일을 전혀 수정하지 않고 Google Antigravity 데스크톱 앱(Electron 버전)의 UI를 다국어로 번역하는 경량 패치입니다.
 
@@ -19,18 +19,18 @@
 ## 사용 방법
 
 1. Antigravity가 이미 실행 중이라면 먼저 완전히 종료합니다(시스템 트레이 아이콘 포함).
-2. **`launch-ja.bat`**을 더블 클릭해 실행합니다.
+2. **`launch.bat`**을 더블 클릭해 실행합니다.
 3. **최초 실행 시에만 언어 선택 화면이 표시**됩니다(`ja` / `zh-CN` / `zh-TW` / `ko`). 선택 결과는 `config.json`에 저장되어 다음부터 자동으로 적용됩니다.
 4. Antigravity가 시작되면 번역이 자동으로 적용됩니다.
 
-※ 나중에 기본 언어를 변경하려면 **`select-lang.bat`**을 실행하세요. 실행 인자(`launch-ja.bat -Lang ko` / `node daemon.mjs --lang ko`)로 일시 지정할 수도 있습니다.
-※ 최초 실행 시 `Antigravity.exe` 아이콘을 사용하는 바로 가기(`Antigravity (日本語).lnk`)가 바탕 화면과 시작 메뉴에 자동 생성됩니다(콘솔은 최소화 상태로 실행).
-※ 수동으로 생성하거나 다시 만들려면 **`create-shortcut.bat`**을 실행하세요(한 번 자동 생성된 뒤에는 삭제해도 다시 생성되지 않습니다).
+※ 나중에 기본 언어를 변경하려면 **`select-lang.bat`**을 실행하세요. 실행 인자(`launch.bat -Lang ko` / `node daemon.mjs --lang ko`)로 일시 지정할 수도 있습니다.
+※ 최초 실행 시 `Antigravity.exe` 아이콘을 사용하는 바로 가기(`Antigravity (Localized).lnk`)가 바탕 화면과 시작 메뉴에 자동 생성됩니다(콘솔은 최소화 상태로 실행).
+※ 수동으로 생성하거나 다시 만들려면 **`scripts\create-shortcut.bat`**을 실행하세요(한 번 자동 생성된 뒤에는 삭제해도 다시 생성되지 않습니다).
 
 ## 사전 사용자 지정 (미번역 문구 추가)
 
 1. 다국어 모드로 Antigravity를 실행한 상태에서 번역할 화면(예: 설정 창)을 엽니다.
-2. **`collect-strings.bat`**을 실행하면 현재 화면에서 미번역된 영어 UI 문자열이 JSON 형식으로 표시됩니다.
+2. **`scripts\collect-strings.bat`**을 실행하면 현재 화면에서 미번역된 영어 UI 문자열이 JSON 형식으로 표시됩니다.
 3. 필요한 항목을 `dict/ko.json`의 `"exact"`(완전 일치) 또는 `"patterns"`(정규 표현식)에 추가하고 저장하면 실시간으로 반영됩니다.
 
 ## AI를 통한 자동 조사 및 번역 업데이트 (업데이트 대응)
@@ -39,7 +39,7 @@ Antigravity 버전 업데이트로 미번역 문구가 늘어나거나 번역이
 
 ### 방법 A: 배치 파일로 프롬프트 복사 (권장)
 1. 가능하면 다국어 모드로 Antigravity를 실행하고 미번역 화면을 열어 둡니다.
-2. **`ai-repair.bat`**을 더블 클릭합니다(실행 중이면 미번역 문자열도 자동 수집합니다).
+2. **`scripts\ai-repair.bat`**을 더블 클릭합니다(실행 중이면 미번역 문자열도 자동 수집합니다).
 3. 복구·업데이트용 프롬프트가 클립보드에 복사되므로, Antigravity 채팅창에 **`Ctrl + V`**로 붙여 넣어 전송합니다.
 
 ### 방법 B: 내장 스킬 직접 사용

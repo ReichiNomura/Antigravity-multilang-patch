@@ -1,6 +1,6 @@
 # Antigravity Desktop App 多言語化パッチ（非侵入型 CDP 方式）
 
-**日本語** | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [한국어](README.ko.md)
+**日本語** | [简体中文](docs/README.zh-CN.md) | [繁體中文](docs/README.zh-TW.md) | [한국어](docs/README.ko.md)
 
 Google Antigravity デスクトップアプリ（Electron 版）の UI を、**アプリ本体ファイルを一切書き換えずに**多言語化（日本語・簡体字中国語・繁体字中国語・韓国語）するための軽量パッチです。
 
@@ -19,18 +19,18 @@ Google Antigravity デスクトップアプリ（Electron 版）の UI を、**�
 ## 使い方
 
 1. すでに Antigravity が起動している場合は、一度完全に終了します（タスクトレイに残っている場合も終了）。
-2. **`launch-ja.bat`** をダブルクリックして起動します。
+2. **`launch.bat`** をダブルクリックして起動します。
 3. **初回起動時のみ言語選択画面が表示**されます（`ja` / `zh-CN` / `zh-TW` / `ko`）。選択すると `config.json` に保存され、次回以降はその言語がデフォルトになります。
 4. Antigravity が起動すると自動で翻訳が適用されます。
 
-※後からデフォルト言語を変更したい場合は **`select-lang.bat`** を実行してください。起動引数（`launch-ja.bat -Lang zh-CN` / `node daemon.mjs --lang ko`）で一時的に指定することも可能です。
-※初回起動時に、`Antigravity.exe` のアイコンを設定したショートカット（`Antigravity (日本語).lnk`）がデスクトップとスタートメニューに自動作成されます（コンソールは最小化で起動します）。
-※手動で作成・再作成したい場合は **`create-shortcut.bat`** を実行してください（一度自動作成された後は、削除しても再作成されません）。
+※後からデフォルト言語を変更したい場合は **`select-lang.bat`** を実行してください。起動引数（`launch.bat -Lang zh-CN` / `node daemon.mjs --lang ko`）で一時的に指定することも可能です。
+※初回起動時に、`Antigravity.exe` のアイコンを設定したショートカット（`Antigravity (Localized).lnk`）がデスクトップとスタートメニューに自動作成されます（コンソールは最小化で起動します）。
+※手動で作成・再作成したい場合は **`scripts\create-shortcut.bat`** を実行してください（一度自動作成された後は、削除しても再作成されません）。
 
 ## 辞書のカスタマイズ（未翻訳文言の追加）
 
 1. 日本語化モードで Antigravity を起動した状態で、翻訳したい画面（設定モーダルなど）を開きます。
-2. **`collect-strings.bat`** を実行すると、画面上で未翻訳の英語 UI 文字列が JSON 形式で一覧表示されます。
+2. **`scripts\collect-strings.bat`** を実行すると、画面上で未翻訳の英語 UI 文字列が JSON 形式で一覧表示されます。
 3. 必要な項目を `dict/ja.json` の `"exact"`（完全一致）または `"patterns"`（正規表現）に追記して保存すると、リアルタイムで UI に反映されます。
 
 ## AI による自動調査・翻訳更新（アップデート対応）
@@ -39,7 +39,7 @@ Antigravity のバージョンアップで未翻訳文言が増えたり、翻�
 
 ### 方法 A：バッチから依頼（手軽）
 1. 可能であれば日本語化モードで Antigravity を起動し、未翻訳の画面を開いた状態にします。
-2. **`ai-repair.bat`** をダブルクリックします（起動中なら未翻訳文字列も自動収集します）。
+2. **`scripts\ai-repair.bat`** をダブルクリックします（起動中なら未翻訳文字列も自動収集します）。
 3. クリップボードに復旧用の指示文がコピーされるので、Antigravity のチャット欄に **`Ctrl + V`** で貼り付けて送信します。
 
 ### 方法 B：同梱スキルを直接利用

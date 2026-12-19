@@ -1,6 +1,6 @@
 # Antigravity Desktop App 本地化补丁（非侵入式 CDP 方式）
 
-[日本語](README.md) | **简体中文** | [繁體中文](README.zh-TW.md) | [한국어](README.ko.md)
+[日本語](../README.md) | **简体中文** | [繁體中文](README.zh-TW.md) | [한국어](README.ko.md)
 
 无需修改应用本体文件，即可为 Google Antigravity 桌面端（Electron 版）提供多语言 UI 翻译的轻量级补丁。
 
@@ -19,18 +19,18 @@
 ## 使用方法
 
 1. 如果 Antigravity 已在运行，请先完全退出（包括系统托盘中的进程）。
-2. 双击 **`launch-ja.bat`** 启动。
+2. 双击 **`launch.bat`** 启动。
 3. **仅在首次启动时会显示语言选择界面**（`ja` / `zh-CN` / `zh-TW` / `ko`）。选择后会保存至 `config.json`，下次启动将自动沿用。
 4. Antigravity 启动后将自动应用翻译。
 
-※ 后续如需更改默认语言，请运行 **`select-lang.bat`**。也可通过启动参数临时指定（如 `launch-ja.bat -Lang zh-CN` / `node daemon.mjs --lang ko`）。
-※ 首次启动时，会自动在桌面和开始菜单创建使用 `Antigravity.exe` 图标的快捷方式（`Antigravity (日本語).lnk`，默认最小化控制台启动）。
-※ 如需手动创建或重建快捷方式，请运行 **`create-shortcut.bat`**（自动创建一次后，即使删除也不会重复创建）。
+※ 后续如需更改默认语言，请运行 **`select-lang.bat`**。也可通过启动参数临时指定（如 `launch.bat -Lang zh-CN` / `node daemon.mjs --lang ko`）。
+※ 首次启动时，会自动在桌面和开始菜单创建使用 `Antigravity.exe` 图标的快捷方式（`Antigravity (Localized).lnk`，默认最小化控制台启动）。
+※ 如需手动创建或重建快捷方式，请运行 **`scripts\create-shortcut.bat`**（自动创建一次后，即使删除也不会重复创建）。
 
 ## 自定义词典（补充未翻译文本）
 
 1. 在本地化模式下启动 Antigravity，并打开需要翻译的界面（如设置弹窗）。
-2. 运行 **`collect-strings.bat`**，以 JSON 形式列出当前画面中尚未翻译的英文 UI 文本。
+2. 运行 **`scripts\collect-strings.bat`**，以 JSON 形式列出当前画面中尚未翻译的英文 UI 文本。
 3. 将需要补充的条目添加到 `dict/zh-CN.json` 的 `"exact"`（精确匹配）或 `"patterns"`（正则表达式）中并保存，界面将实时更新。
 
 ## 使用 AI 自动排查与更新翻译（版本升级适配）
@@ -39,7 +39,7 @@
 
 ### 方式 A：通过批处理复制提示词（推荐）
 1. 尽量在本地化模式下启动 Antigravity，并打开包含未翻译文本的画面。
-2. 双击 **`ai-repair.bat`**（若检测到正在运行，会自动收集未翻译文本）。
+2. 双击 **`scripts\ai-repair.bat`**（若检测到正在运行，会自动收集未翻译文本）。
 3. 排查与更新用的提示词会自动复制到剪贴板，在 Antigravity 聊天框按 **`Ctrl + V`** 粘贴并发送即可。
 
 ### 方式 B：直接使用内置技能

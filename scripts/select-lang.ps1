@@ -4,7 +4,8 @@
 
 $ErrorActionPreference = "Stop"
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$ConfigPath = Join-Path $ScriptDir "config.json"
+$RootDir = Split-Path -Parent $ScriptDir
+$ConfigPath = Join-Path $RootDir "config.json"
 
 $languages = @(
     [PSCustomObject]@{ Code = "ja";    Label = "日本語 (Japanese)" },
@@ -91,7 +92,11 @@ $form.Controls.Add($cancelButton)
 $result = $form.ShowDialog()
 if ($result -ne [System.Windows.Forms.DialogResult]::OK) {
     if (-not $PassThru) {
-        Write-Host "[情報] 言語選択がキャンセルされました。" -ForegroundColor DarkGray
+        if ($defaultCode -eq "ja") {
+            Write-Host "[情報] 言語選択がキャンセルされました。" -ForegroundColor DarkGray
+        } else {
+            Write-Host "[Info] Language selection was canceled." -ForegroundColor DarkGray
+        }
     }
     exit 1
 }
@@ -108,7 +113,10 @@ $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
 if ($PassThru) {
     Write-Output $selected
-} else {
+} elseif ($selected -eq "ja") {
     Write-Host "[設定] デフォルト言語を $selected に保存しました ($ConfigPath)。" -ForegroundColor Green
     Write-Host "       次回からこの言語で自動起動します。変更したい場合は select-lang.bat を実行してください。" -ForegroundColor Cyan
+} else {
+    Write-Host "[Config] Saved default language '$selected' to $ConfigPath." -ForegroundColor Green
+    Write-Host "         It will be used automatically next time. Run select-lang.bat to change it." -ForegroundColor Cyan
 }

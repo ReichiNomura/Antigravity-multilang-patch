@@ -9,12 +9,14 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = path.dirname(__dirname);
 const INJECT_PATH = path.join(__dirname, 'inject.js');
-const DICT_DIR = path.join(__dirname, 'dict');
-const CONFIG_PATH = path.join(__dirname, 'config.json');
+const DICT_DIR = path.join(ROOT_DIR, 'dict');
+const CONFIG_PATH = path.join(ROOT_DIR, 'config.json');
 
 const SUPPORTED_LANGS = {
   ja: {
@@ -63,7 +65,7 @@ function saveConfigLang(lang) {
     const json = JSON.stringify({ lang }, null, 2) + '\n';
     fs.writeFileSync(CONFIG_PATH, json, 'utf8');
   } catch (err) {
-    log(`config.json 保存エラー: ${err.message}`);
+    log(isJa() ? `config.json 保存エラー: ${err.message}` : `Failed to save config.json: ${err.message}`);
   }
 }
 
@@ -84,6 +86,10 @@ if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
 if (typeof globalThis.WebSocket !== 'function' || typeof globalThis.fetch !== 'function') {
   console.error('[ag-ja] Node.js 22+ with built-in fetch and WebSocket is required.');
   process.exit(1);
+}
+
+function isJa() {
+  return LANG === 'ja';
 }
 
 function log(msg) {
@@ -215,7 +221,7 @@ class CdpSession {
             data.params?.name === LANG_BINDING_NAME &&
             typeof this.onBindingCall === 'function'
           ) {
-            this.onBindingCall(data.params.payload);
+            this.onBindingCall(data.params.payload, this);
           }
         } catch {
           // Ignore malformed CDP message
@@ -303,34 +309,64 @@ function isTargetEligible(target) {
 }
 
 let switchingLang = false;
+let globalEnabled = true;
 
-async function handleLanguageBinding(payload) {
-  if (switchingLang) return;
+async function broadcastEnabled(nextEnabled, sourceSession) {
+  globalEnabled = Boolean(nextEnabled);
+  log(
+    isJa()
+      ? `翻訳表示を切り替えました: ${globalEnabled ? `ON (${LANG})` : 'OFF (English)'}`
+      : `Translation display toggled: ${globalEnabled ? `ON (${LANG})` : 'OFF (English)'}`
+  );
+  for (const session of sessions.values()) {
+    const silent = Boolean(sourceSession && session.id !== sourceSession.id);
+    await session
+      .send('Runtime.evaluate', {
+        expression: `window.__ANTIGRAVITY_JA_PATCH__?.setEnabled(${globalEnabled}, ${silent})`,
+        awaitPromise: false,
+        returnByValue: false,
+      })
+      .catch(() => {});
+  }
+}
+
+async function handleLanguageBinding(payload, sourceSession) {
   const requested = typeof payload === 'string' ? payload.trim() : '';
-  let nextLang = '';
-  if (requested === 'cycle') {
-    const idx = LANG_ORDER.indexOf(LANG);
-    nextLang = LANG_ORDER[(idx + 1) % LANG_ORDER.length];
-  } else if (SUPPORTED_LANGS[requested]) {
-    nextLang = requested;
-  } else {
+  if (requested === 'toggle:true' || requested === 'toggle:false') {
+    await broadcastEnabled(requested === 'toggle:true', sourceSession);
     return;
   }
-  if (nextLang === LANG) return;
+
+  if (switchingLang) return;
+  if (!SUPPORTED_LANGS[requested]) {
+    return;
+  }
+  const nextLang = requested;
+  if (nextLang === LANG) {
+    if (!globalEnabled) {
+      await broadcastEnabled(true, sourceSession);
+    }
+    return;
+  }
 
   switchingLang = true;
   const prevLang = LANG;
   try {
     LANG = nextLang;
+    globalEnabled = true;
     currentScript = buildInjectSource();
     saveConfigLang(LANG);
-    log(`言語を切り替えました: ${prevLang} -> ${LANG} (${SUPPORTED_LANGS[LANG].label})`);
+    log(
+      isJa()
+        ? `言語を切り替えました: ${prevLang} -> ${LANG} (${SUPPORTED_LANGS[LANG].label})`
+        : `Language switched: ${prevLang} -> ${LANG}`
+    );
     for (const session of sessions.values()) {
       await session.inject(currentScript).catch(() => {});
     }
   } catch (err) {
     LANG = prevLang;
-    log(`言語切替エラー (${nextLang}): ${err.message}`);
+    log(isJa() ? `言語切替エラー (${nextLang}): ${err.message}` : `Language switch error (${nextLang}): ${err.message}`);
   } finally {
     switchingLang = false;
   }
@@ -355,16 +391,34 @@ async function syncTargets() {
     consecutiveFailures = 0;
     if (!everConnected) {
       everConnected = true;
-      log(`CDP ポート ${PORT} に接続しました。`);
+      log(isJa() ? `CDP ポート ${PORT} に接続しました。` : `Connected to CDP port ${PORT}.`);
     }
   } catch {
     consecutiveFailures++;
     if (everConnected && consecutiveFailures >= DISCONNECT_EXIT_COUNT) {
-      log('Antigravity の終了を検知したため、デーモンを終了します。');
-      cleanupAndExit(0);
+      if (hasAntigravityWindow()) {
+        log(
+          isJa()
+            ? 'CDP 切断を検知しましたが、ウィンドウがまだ存在するため自動終了を待機します。'
+            : 'CDP disconnect detected, but a window is still open; waiting before auto-exit.'
+        );
+        consecutiveFailures = 0;
+        return;
+      }
+      log(
+        isJa()
+          ? 'Antigravity の終了を検知したため、残存プロセスをクリーンアップしてデーモンを終了します。'
+          : 'Antigravity exit detected; cleaning up remaining processes and stopping daemon.'
+      );
+      await shutdownWithApp(isJa() ? 'CDP 切断検知' : 'CDP disconnect detected', { forceOnlyIfNoWindow: true });
+      return;
     }
     if (!everConnected && Date.now() - startedAt > STARTUP_TIMEOUT_MS) {
-      log(`タイムアウト: ポート ${PORT} で Antigravity の CDP が見つかりませんでした。`);
+      log(
+        isJa()
+          ? `タイムアウト: ポート ${PORT} で Antigravity の CDP が見つかりませんでした。`
+          : `Timeout: Antigravity CDP was not found on port ${PORT}.`
+      );
       cleanupAndExit(1);
     }
     return;
@@ -388,11 +442,28 @@ async function syncTargets() {
     try {
       await session.connect();
       await session.inject(currentScript);
+      if (!globalEnabled) {
+        await session
+          .send('Runtime.evaluate', {
+            expression: 'window.__ANTIGRAVITY_JA_PATCH__?.setEnabled(false, true)',
+            awaitPromise: false,
+            returnByValue: false,
+          })
+          .catch(() => {});
+      }
       sessions.set(target.id, session);
-      log(`翻訳 (${LANG}) を適用しました: ${formatTargetLabel(target)}`);
+      log(
+        isJa()
+          ? `翻訳 (${LANG}) を適用しました: ${formatTargetLabel(target)}`
+          : `Applied translation (${LANG}): ${formatTargetLabel(target)}`
+      );
     } catch (err) {
       session.close();
-      log(`ターゲット接続スキップ (${formatTargetLabel(target)}): ${err.message}`);
+      log(
+        isJa()
+          ? `ターゲット接続スキップ (${formatTargetLabel(target)}): ${err.message}`
+          : `Skipped target connection (${formatTargetLabel(target)}): ${err.message}`
+      );
     }
   }
 
@@ -406,7 +477,7 @@ async function syncTargets() {
         // Ignore
       }
     }
-    console.log('\n--- 未翻訳の英語 UI 文字列候補 ---');
+    console.log(isJa() ? '\n--- 未翻訳の英語 UI 文字列候補 ---' : '\n--- Untranslated English UI string candidates ---');
     for (const s of Array.from(allStrings).sort()) {
       console.log(`  "${s}": "",`);
     }
@@ -414,13 +485,51 @@ async function syncTargets() {
   }
 
   if (MODE_ONCE) {
-    log('--once モードのため完了して終了します。');
+    log(isJa() ? '--once モードのため完了して終了します。' : 'Completed in --once mode; exiting.');
     cleanupAndExit(0);
   }
 }
 
 let dictWatcher = null;
+let configWatcher = null;
 let reloadTimer = null;
+
+function startConfigWatcher() {
+  if (MODE_ONCE || MODE_COLLECT) return;
+  try {
+    configWatcher = fs.watch(ROOT_DIR, (_eventType, filename) => {
+      if (filename && filename.toLowerCase() !== 'config.json') return;
+      clearTimeout(reloadTimer);
+      reloadTimer = setTimeout(async () => {
+        const nextLang = readConfigLang();
+        if (!nextLang || nextLang === LANG) return;
+        const prevLang = LANG;
+        try {
+          LANG = nextLang;
+          globalEnabled = true;
+          currentScript = buildInjectSource();
+          log(
+            isJa()
+              ? `config.json の変更を検知しました: ${prevLang} -> ${LANG} (${SUPPORTED_LANGS[LANG].label})`
+              : `config.json change detected: ${prevLang} -> ${LANG}`
+          );
+          for (const session of sessions.values()) {
+            await session.inject(currentScript).catch(() => {});
+          }
+        } catch (err) {
+          LANG = prevLang;
+          log(isJa() ? `config.json リロードエラー: ${err.message}` : `config.json reload error: ${err.message}`);
+        }
+      }, 300);
+    });
+  } catch (err) {
+    log(
+      isJa()
+        ? `config.json 監視の開始に失敗しました: ${err.message}`
+        : `Failed to start config.json watcher: ${err.message}`
+    );
+  }
+}
 
 function startDictWatcher() {
   if (MODE_ONCE || MODE_COLLECT) return;
@@ -431,28 +540,183 @@ function startDictWatcher() {
       reloadTimer = setTimeout(async () => {
         try {
           currentScript = buildInjectSource();
-          log(`辞書 (${filename || 'dict'}) の変更を検知しました。開いているウィンドウへ即時反映します...`);
+          log(
+            isJa()
+              ? `辞書 (${filename || 'dict'}) の変更を検知しました。開いているウィンドウへ即時反映します...`
+              : `Dictionary (${filename || 'dict'}) change detected. Applying to open windows...`
+          );
           for (const session of sessions.values()) {
             await session.inject(currentScript).catch(() => {});
           }
-          log('辞書のホットリロードが完了しました。');
+          log(isJa() ? '辞書のホットリロードが完了しました。' : 'Dictionary hot reload completed.');
         } catch (err) {
-          log(`辞書リロードエラー (JSON 構文を確認してください): ${err.message}`);
+          log(
+            isJa()
+              ? `辞書リロードエラー (JSON 構文を確認してください): ${err.message}`
+              : `Dictionary reload error (please check JSON syntax): ${err.message}`
+          );
         }
       }, 300);
     });
   } catch (err) {
-    log(`辞書ファイル監視の開始に失敗しました: ${err.message}`);
+    log(
+      isJa()
+        ? `辞書ファイル監視の開始に失敗しました: ${err.message}`
+        : `Failed to start dictionary watcher: ${err.message}`
+    );
   }
 }
 
 let pollTimer = null;
+let shuttingDown = false;
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function hasAntigravityProcess() {
+  if (process.platform !== 'win32') return false;
+  try {
+    const res = spawnSync(
+      'powershell',
+      ['-NoProfile', '-Command', "if (Get-Process -Name Antigravity -ErrorAction SilentlyContinue) { '1' }"],
+      { encoding: 'utf8', windowsHide: true, timeout: 5000 }
+    );
+    return (res.stdout || '').trim() === '1';
+  } catch {
+    return false;
+  }
+}
+
+function hasAntigravityWindow() {
+  if (process.platform !== 'win32') return false;
+  try {
+    const res = spawnSync(
+      'powershell',
+      [
+        '-NoProfile',
+        '-Command',
+        "if (Get-Process -Name Antigravity -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 }) { '1' }",
+      ],
+      { encoding: 'utf8', windowsHide: true, timeout: 5000 }
+    );
+    return (res.stdout || '').trim() === '1';
+  } catch {
+    return false;
+  }
+}
+
+async function stopAntigravityCleanly({ forceOnlyIfNoWindow = false } = {}) {
+  if (MODE_ONCE || MODE_COLLECT || process.platform !== 'win32') return;
+  if (!hasAntigravityProcess()) return;
+  if (forceOnlyIfNoWindow && hasAntigravityWindow()) {
+    log(
+      isJa()
+        ? 'ウィンドウが残っているため自動終了をスキップしました。'
+        : 'A window is still open; skipped automatic termination.'
+    );
+    return;
+  }
+
+  if (!forceOnlyIfNoWindow) {
+    log(isJa() ? 'Antigravity に通常終了を要求しています...' : 'Requesting Antigravity to close normally...');
+    try {
+      spawnSync('taskkill', ['/IM', 'Antigravity.exe'], { stdio: 'ignore', windowsHide: true, timeout: 5000 });
+    } catch {
+      // Proceed to wait/force check
+    }
+  }
+
+  for (let i = 0; i < 6; i++) {
+    if (!hasAntigravityProcess()) {
+      log(isJa() ? 'Antigravity プロセスは正常に終了しました。' : 'Antigravity processes exited normally.');
+      return;
+    }
+    await sleep(500);
+  }
+
+  if (forceOnlyIfNoWindow && hasAntigravityWindow()) {
+    log(
+      isJa()
+        ? 'ウィンドウが再表示されたため強制終了をキャンセルしました。'
+        : 'Window reappeared; canceled forced termination.'
+    );
+    return;
+  }
+
+  log(
+    isJa()
+      ? '残存している Antigravity プロセスツリーを終了しています...'
+      : 'Terminating remaining Antigravity process tree...'
+  );
+  try {
+    spawnSync('taskkill', ['/F', '/T', '/IM', 'Antigravity.exe'], { stdio: 'ignore', windowsHide: true, timeout: 8000 });
+  } catch {
+    // Ignore
+  }
+  await sleep(300);
+  if (!hasAntigravityProcess()) {
+    log(isJa() ? '残存プロセスのクリーンアップが完了しました。' : 'Remaining process cleanup completed.');
+  } else {
+    log(
+      isJa()
+        ? '警告: 一部の Antigravity プロセスが終了できなかった可能性があります。'
+        : 'Warning: Some Antigravity processes may not have terminated.'
+    );
+  }
+}
+
+async function shutdownWithApp(reason, options = {}) {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  if (pollTimer) {
+    clearInterval(pollTimer);
+    pollTimer = null;
+  }
+  log(isJa() ? `${reason}: クリーン終了を開始します...` : `${reason}: starting clean shutdown...`);
+  await stopAntigravityCleanly(options);
+  cleanupAndExit(0);
+}
+
+function startConsoleKeyListener() {
+  if (MODE_ONCE || MODE_COLLECT) return;
+  if (!process.stdin || !process.stdin.isTTY || typeof process.stdin.setRawMode !== 'function') return;
+  try {
+    process.stdin.setRawMode(true);
+    process.stdin.resume();
+    process.stdin.setEncoding('utf8');
+    process.stdin.on('data', (chunk) => {
+      if (chunk === '\u0003' || chunk === 'q' || chunk === 'Q') {
+        shutdownWithApp(isJa() ? '終了キー (Q / Ctrl+C) を検知しました' : 'Exit key (Q / Ctrl+C) detected', {
+          forceOnlyIfNoWindow: false,
+        });
+      }
+    });
+  } catch {
+    // Ignore if terminal does not support raw mode
+  }
+}
 
 function cleanupAndExit(code) {
   if (pollTimer) clearInterval(pollTimer);
+  try {
+    if (process.stdin && process.stdin.isTTY && typeof process.stdin.setRawMode === 'function') {
+      process.stdin.setRawMode(false);
+    }
+    process.stdin?.pause();
+  } catch {
+    // Ignore
+  }
   if (dictWatcher) {
     try {
       dictWatcher.close();
+    } catch {
+      // Ignore
+    }
+  }
+  if (configWatcher) {
+    try {
+      configWatcher.close();
     } catch {
       // Ignore
     }
@@ -464,11 +728,36 @@ function cleanupAndExit(code) {
   process.exit(code);
 }
 
-process.on('SIGINT', () => cleanupAndExit(0));
-process.on('SIGTERM', () => cleanupAndExit(0));
+process.on('SIGINT', () => {
+  if (MODE_ONCE || MODE_COLLECT) {
+    cleanupAndExit(0);
+  } else {
+    shutdownWithApp(isJa() ? 'SIGINT を検知しました' : 'SIGINT detected', { forceOnlyIfNoWindow: false });
+  }
+});
+process.on('SIGTERM', () => {
+  if (MODE_ONCE || MODE_COLLECT) {
+    cleanupAndExit(0);
+  } else {
+    shutdownWithApp(isJa() ? 'SIGTERM を検知しました' : 'SIGTERM detected', { forceOnlyIfNoWindow: false });
+  }
+});
 
-log(`Antigravity 多言語化デーモンを起動しました (lang: ${LANG}, port: ${PORT})。接続待機中...`);
+log(
+  isJa()
+    ? `Antigravity 多言語化デーモンを起動しました (lang: ${LANG}, port: ${PORT})。接続待機中...`
+    : `Antigravity localization daemon started (lang: ${LANG}, port: ${PORT}). Waiting for connection...`
+);
+if (!MODE_ONCE && !MODE_COLLECT) {
+  log(
+    isJa()
+      ? 'このウィンドウで [Q] または [Ctrl+C] を押すと、Antigravity 本体の残存プロセスごと終了します。'
+      : 'Press [Q] or [Ctrl+C] in this window to stop Antigravity and all remaining processes.'
+  );
+}
 startDictWatcher();
+startConfigWatcher();
+startConsoleKeyListener();
 await syncTargets();
 if (!MODE_ONCE && !MODE_COLLECT) {
   pollTimer = setInterval(syncTargets, POLL_INTERVAL_MS);

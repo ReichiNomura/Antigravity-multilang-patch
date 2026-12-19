@@ -11,7 +11,7 @@
  *     MutationObserver while safely skipping code blocks, editors, and terminals.
  *
  * Toggle translated / English at any time with: Alt + Shift + J
- * Cycle languages (ja -> zh-CN -> zh-TW -> ko) with: Alt + Shift + L
+ * Language selection is changed via select-lang.bat (Change Language shortcut).
  */
 (function initAntigravityJaPatch(dictPayload, overridesPayload, langPayload) {
   'use strict';
@@ -19,7 +19,7 @@
   const GLOBAL_KEY = '__ANTIGRAVITY_JA_PATCH__';
   const STORAGE_KEY = 'antigravity_ja_patch_enabled';
 
-  const PATCH_VERSION = '2.3.0';
+  const PATCH_VERSION = '2.5.0';
 
   // If already initialized with current version, hot-update dictionaries and re-apply
   if (
@@ -29,6 +29,15 @@
   ) {
     window[GLOBAL_KEY].updateDictionary(dictPayload, overridesPayload, langPayload);
     return;
+  }
+
+  // Clean up previous version listeners/observer before re-initializing
+  if (window[GLOBAL_KEY] && typeof window[GLOBAL_KEY].destroy === 'function') {
+    try {
+      window[GLOBAL_KEY].destroy();
+    } catch {
+      // Ignore cleanup errors
+    }
   }
 
   const SKIP_TAGS = new Set([
@@ -234,42 +243,11 @@
     return null;
   }
 
-  // Hook window.fetch before Antigravity's main.js loads /i18n/en.json
-  if (origFetch) {
-    window.fetch = async function patchedFetch(input, init) {
-      const urlStr = typeof input === 'string' ? input : input?.url;
-      if (enabled && isEnCatalogUrl(urlStr)) {
-        try {
-          const [enResp, locResp] = await Promise.all([
-            origFetch(input, init),
-            fetchFirstAvailableCatalog(toLocaleCatalogUrls(urlStr)).catch(() => null),
-          ]);
+  // Keep Antigravity's built-in /i18n/en.json untouched so Alt+Shift+J can
+  // cleanly restore English for ALL UI strings (including base UI) without reload.
+  // Built-in localized catalogs are loaded into catalogExactMap via syncBuiltInCatalogs().
 
-          const enCT = enResp?.headers?.get('content-type') || '';
-          const locCT = locResp?.headers?.get('content-type') || '';
-          if (enResp && enResp.ok && locResp && locResp.ok && enCT.includes('json') && locCT.includes('json')) {
-            const [enCatalog, locCatalog] = await Promise.all([
-              enResp.clone().json(),
-              locResp.json(),
-            ]);
-            const merged = mergeCatalogs(enCatalog, locCatalog);
-            populateCatalogExactMap(enCatalog, merged);
-            return new Response(JSON.stringify(merged), {
-              status: 200,
-              statusText: 'OK',
-              headers: { 'Content-Type': 'application/json; charset=utf-8' },
-            });
-          }
-          return enResp;
-        } catch {
-          return origFetch(input, init);
-        }
-      }
-      return origFetch(input, init);
-    };
-  }
-
-  // For already-loaded windows (hot-injection), fetch built-in catalogs in background
+  // Fetch built-in catalogs in background and apply via DOM translation
   async function syncBuiltInCatalogs() {
     if (!origFetch) return;
     if (!/^https?:$/i.test(window.location.protocol)) return;
@@ -589,27 +567,20 @@
     }
   }
 
-  window.addEventListener(
-    'keydown',
-    (e) => {
-      if (!e.altKey || !e.shiftKey) return;
-      if (e.key === 'J' || e.key === 'j' || e.code === 'KeyJ') {
-        e.preventDefault();
-        setEnabled(!enabled, false);
-      } else if (e.key === 'L' || e.key === 'l' || e.code === 'KeyL') {
-        e.preventDefault();
-        if (!enabled) {
-          setEnabled(true, true);
-        }
-        if (typeof window.__antigravitySetLang === 'function') {
-          window.__antigravitySetLang('cycle');
-        } else {
-          showToast('Language cycle requires daemon connection (launch-ja.bat)');
-        }
+  function handleKeydown(e) {
+    if (!e.altKey || !e.shiftKey) return;
+    if (e.key === 'J' || e.key === 'j' || e.code === 'KeyJ') {
+      e.preventDefault();
+      const nextEnabled = !enabled;
+      if (typeof window.__antigravitySetLang === 'function') {
+        window.__antigravitySetLang(nextEnabled ? 'toggle:true' : 'toggle:false');
+      } else {
+        setEnabled(nextEnabled, false);
       }
-    },
-    true
-  );
+    }
+  }
+
+  window.addEventListener('keydown', handleKeydown, true);
 
   loadDictionary(dictPayload, overridesPayload);
 
@@ -666,5 +637,9 @@
       }
     },
     collectUntranslated,
+    destroy() {
+      observer.disconnect();
+      window.removeEventListener('keydown', handleKeydown, true);
+    },
   };
 })(__ANTIGRAVITY_JA_DICT__, __ANTIGRAVITY_JA_OVERRIDES__, __ANTIGRAVITY_JA_LANG__);
